@@ -4,207 +4,439 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Little Gift For You ♡</title>
+<title>a little gift for you ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Kalam:wght@300;400;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-* {
-  box-sizing: border-box;
+* { box-sizing: border-box; }
+
+:root {
+  --pink: #e9b9b7;
+  --cream: #fff9ed;
+  --brown: #59483e;
+  --red: #bd7777;
 }
 
 body {
   margin: 0;
-  background: #f7e9dc;
-  color: #493a34;
-  font-family: Georgia, serif;
+  background: #f5eadc;
+  color: var(--brown);
+  font-family: 'Quicksand', sans-serif;
+  overflow-x: hidden;
 }
 
-header {
-  text-align: center;
+html { scroll-behavior: smooth; }
+
+.paper {
+  background:
+    radial-gradient(#b99d8420 0.7px, transparent 0.7px);
+  background-size: 8px 8px;
+}
+
+.hero {
+  min-height: 90vh;
   padding: 70px 20px;
-  background: #f4d8d1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  background: #efd2ca;
+  overflow: hidden;
 }
 
-header h1 {
-  font-size: clamp(35px, 8vw, 65px);
+.hero::before {
+  content: "♡";
+  position: absolute;
+  font-size: 180px;
+  color: #ffffff35;
+  top: 15px;
+  left: 5%;
+  transform: rotate(-20deg);
+}
+
+.hero::after {
+  content: "✿";
+  position: absolute;
+  font-size: 150px;
+  color: #ffffff55;
+  bottom: 15px;
+  right: 7%;
+  transform: rotate(20deg);
+}
+
+.small-note {
+  font-family: Kalam, cursive;
+  font-size: 20px;
+}
+
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(48px, 10vw, 95px);
+  line-height: 1;
+  margin: 20px 0;
   transform: rotate(-3deg);
+  color: #805b55;
 }
 
-header p {
+.hero p { font-size: 15px; }
+
+.btn {
+  display: inline-block;
+  background: #fff9ed;
+  color: var(--brown);
+  border: 1px solid #98796a;
+  padding: 13px 25px;
+  border-radius: 30px;
+  font-family: Quicksand, sans-serif;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.btn:hover {
+  transform: rotate(-3deg) scale(1.05);
+  background: #f8e7e1;
+}
+
+.sticker {
+  position: absolute;
+  font-size: 38px;
+}
+
+.sticker.one { top: 20%; right: 12%; transform: rotate(15deg); }
+.sticker.two { bottom: 22%; left: 10%; transform: rotate(-15deg); }
+
+.section {
+  max-width: 1000px;
+  margin: auto;
+  padding: 75px 22px;
+}
+
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  text-align: center;
+  font-size: clamp(30px, 6vw, 46px);
+  color: #805b55;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  text-align: center;
+  font-family: Kalam, cursive;
+  font-size: 17px;
+  margin-bottom: 45px;
+}
+
+.tape {
+  width: 90px;
+  height: 23px;
+  background: #e8b9ae99;
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-4deg);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 35px 24px;
+  align-items: center;
+}
+
+.polaroid {
+  position: relative;
+  background: white;
+  padding: 12px 12px 32px;
+  box-shadow: 3px 6px 14px #5a423122;
+  transform: rotate(-4deg);
+  transition: .3s;
+}
+
+.polaroid:nth-child(even) { transform: rotate(4deg); }
+.polaroid:nth-child(3n) { transform: rotate(-2deg); }
+
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.04);
+  z-index: 2;
+}
+
+.polaroid img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+  background: #f1dfd5;
+}
+
+.polaroid p {
+  font-family: Kalam, cursive;
+  text-align: center;
+  margin: 12px 0 0;
   font-size: 17px;
 }
 
-button {
-  background: #fff8ed;
-  border: 2px solid #493a34;
-  border-radius: 25px;
-  padding: 12px 25px;
-  cursor: pointer;
-  font-size: 15px;
+.decoration {
+  text-align: center;
+  font-size: 25px;
+  margin: 30px;
 }
 
-section {
-  padding: 45px 20px;
-  max-width: 950px;
+.letter-wrap {
+  max-width: 650px;
   margin: auto;
-}
-
-h2 {
-  text-align: center;
-  font-size: 32px;
-}
-
-.photo-wall {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 25px;
-}
-
-.photo {
-  background: white;
-  padding: 10px 10px 25px;
-  box-shadow: 2px 5px 12px #0002;
-  transform: rotate(-3deg);
-  text-align: center;
-}
-
-.photo:nth-child(even) {
-  transform: rotate(4deg);
-}
-
-.photo img {
-  width: 100%;
-  height: 190px;
-  object-fit: cover;
+  position: relative;
 }
 
 .letter {
-  background: #fffaf0;
-  padding: 30px;
-  line-height: 1.9;
+  position: relative;
+  background: #fff9ed;
+  padding: 45px 35px;
+  box-shadow: 4px 7px 18px #5a423122;
   transform: rotate(-1deg);
-  box-shadow: 3px 5px 12px #0002;
+  font-family: Kalam, cursive;
+  font-size: 19px;
+  line-height: 1.9;
 }
 
-.random {
-  background: #dce8d5;
-  padding: 25px;
-  margin: 20px auto;
-  max-width: 450px;
+.letter h3 {
+  font-family: 'DM Serif Display', serif;
   text-align: center;
-  border-radius: 8px;
+  font-size: 30px;
+  color: #a66d6a;
+}
+
+.notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 25px;
+}
+
+.note {
+  padding: 25px;
+  min-height: 150px;
+  box-shadow: 3px 5px 12px #5a423122;
+  font-family: Kalam, cursive;
+  font-size: 19px;
+  text-align: center;
+  position: relative;
+}
+
+.note:nth-child(1) { background: #f4d7d3; transform: rotate(-3deg); }
+.note:nth-child(2) { background: #f8edc8; transform: rotate(3deg); }
+.note:nth-child(3) { background: #dce6d4; transform: rotate(-2deg); }
+.note:nth-child(4) { background: #e8d9ec; transform: rotate(2deg); }
+
+.song {
+  background: #e8d9ec;
+  padding: 30px;
+  max-width: 550px;
+  margin: auto;
+  text-align: center;
+  transform: rotate(1deg);
+  box-shadow: 3px 5px 12px #5a423122;
+}
+
+.song a {
+  color: #805b55;
+  font-weight: bold;
+}
+
+.surprise {
+  text-align: center;
+  padding: 35px 15px 80px;
+}
+
+.hidden {
+  display: none;
+  background: #fff9ed;
+  max-width: 550px;
+  padding: 30px;
+  margin: 30px auto;
+  font-family: Kalam, cursive;
+  font-size: 23px;
+  transform: rotate(-2deg);
+  box-shadow: 3px 5px 12px #5a423122;
 }
 
 footer {
+  background: #efd2ca;
   text-align: center;
-  background: #f4d8d1;
-  padding: 35px;
+  padding: 35px 20px;
+  font-family: Kalam, cursive;
+  font-size: 18px;
 }
 
-.hidden-message {
-  display: none;
-  text-align: center;
-  padding: 20px;
-  font-size: 22px;
-}
-
-html {
-  scroll-behavior: smooth;
+@media(max-width: 500px) {
+  .section { padding: 55px 20px; }
+  .gallery { gap: 25px 15px; }
+  .polaroid img { height: 180px; }
+  .letter { padding: 30px 22px; }
+  .sticker { font-size: 27px; }
 }
 </style>
 </head>
 
-<body>
+<body class="paper">
 
-<header>
-  <p>✿ a little something for you ✿</p>
-  <h1>HAPPY NEW YEAR!</h1>
+<header class="hero">
+  <span class="sticker one">✿</span>
+  <span class="sticker two">♡</span>
+
+  <div class="small-note">✧ a little something made just for you ✧</div>
+  <h1>HAPPY<br>NEW YEAR!</h1>
   <p>another year of being silly together ♡</p>
-  <button onclick="document.getElementById('memories').scrollIntoView()">
+
+  <button class="btn" onclick="document.getElementById('memories').scrollIntoView()">
     open your little gift ↓
   </button>
+
+  <p class="small-note">psst... keep scrolling!</p>
 </header>
 
-<section id="memories">
-  <h2>✿ our little memories ✿</h2>
+<section class="section" id="memories">
+  <h2 class="section-title">✿ our little memories ✿</h2>
+  <p class="subtitle">a collection of random moments that mean a lot to me</p>
 
-  <div class="photo-wall">
-    <div class="photo">
-      <img src="https://placehold.co/400x500/f4d8d1/493a34?text=Photo+1" alt="Memory 1">
+  <div class="gallery">
+
+    <div class="polaroid">
+      <div class="tape"></div>
+      <img src="images/photo1.jpg" alt="Memory one">
       <p>one of my favourites ♡</p>
     </div>
 
-    <div class="photo">
-      <img src="https://placehold.co/400x500/dce8d5/493a34?text=Photo+2" alt="Memory 2">
+    <div class="polaroid">
+      <div class="tape"></div>
+      <img src="images/photo2.jpg" alt="Memory two">
       <p>why are we like this</p>
     </div>
 
-    <div class="photo">
-      <img src="https://placehold.co/400x500/e9d9f0/493a34?text=Photo+3" alt="Memory 3">
+    <div class="polaroid">
+      <div class="tape"></div>
+      <img src="images/photo3.jpg" alt="Memory three">
       <p>never forgetting this</p>
     </div>
 
-    <div class="photo">
-      <img src="https://placehold.co/400x500/f5e6bc/493a34?text=Photo+4" alt="Memory 4">
+    <div class="polaroid">
+      <div class="tape"></div>
+      <img src="images/photo4.jpg" alt="Memory four">
       <p>literally us</p>
+    </div>
+
+    <div class="polaroid">
+      <div class="tape"></div>
+      <img src="images/photo5.jpg" alt="Memory five">
+      <p>another silly memory</p>
+    </div>
+
+    <div class="polaroid">
+      <div class="tape"></div>
+      <img src="images/photo6.jpg" alt="Memory six">
+      <p>my favourite people ♡</p>
+    </div>
+
+  </div>
+
+  <div class="decoration">⋆｡°✩ ⋆｡°✩ ⋆｡°✩</div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">✉ a letter for you</h2>
+  <p class="subtitle">something i wanted to tell you...</p>
+
+  <div class="letter-wrap">
+    <div class="letter">
+      <h3>Dear you ♡</h3>
+
+      <p>
+        Happy New Year!!
+      </p>
+
+      <p>
+        I just wanted to make this little website
+        to remind you how much I appreciate having
+        you in my life.
+      </p>
+
+      <p>
+        Thank you for all the laughs, random
+        conversations, silly moments and memories.
+        I hope this new year brings you happiness
+        and lots of good things.
+      </p>
+
+      <p>
+        Here's to another year of us being us.
+        I hope we make even more ridiculous memories
+        together.
+      </p>
+
+      <p>With love, ♡<br>Your favourite person</p>
     </div>
   </div>
 </section>
 
-<section>
-  <h2>✉ a letter for you</h2>
+<section class="section">
+  <h2 class="section-title">✿ random little things ✿</h2>
+  <p class="subtitle">because why not</p>
 
-  <div class="letter">
-    <p>Dear you,</p>
-
-    <p>
-      Happy New Year!! I just wanted to make
-      this little website to remind you how
-      much I appreciate having you in my life.
-    </p>
-
-    <p>
-      Thank you for all the laughs, random
-      conversations, silly moments and memories.
-      I hope this new year brings you happiness
-      and lots of good things.
-    </p>
-
-    <p>Here's to another year of us being us.</p>
-
-    <p>With love, ♡<br>Your favourite person</p>
+  <div class="notes">
+    <div class="note">♡ things that remind me of you</div>
+    <div class="note">✧ our questionable humour</div>
+    <div class="note">☁ random conversations</div>
+    <div class="note">✿ memories i will keep forever</div>
   </div>
 </section>
 
-<section>
-  <h2>✿ random appreciation corner ✿</h2>
+<section class="section">
+  <h2 class="section-title">♪ a little soundtrack</h2>
+  <p class="subtitle">a song for the memories</p>
 
-  <div class="random">
-    <h3>Things that remind me of you</h3>
-    <p>♡ Random conversations</p>
-    <p>♡ Laughing at absolutely nothing</p>
-    <p>♡ Our silly inside jokes</p>
-    <p>♡ All the little moments</p>
+  <div class="song">
+    <p>♫ our little friendship soundtrack ♫</p>
+    <p>Add your favourite song here!</p>
+    <a href="https://www.youtube.com/" target="_blank" rel="noopener">
+      listen to a song ↗
+    </a>
   </div>
 </section>
 
-<section style="text-align:center">
-  <h2>one last thing...</h2>
-  <button onclick="showMessage()">click for a surprise ♡</button>
+<section class="surprise">
+  <h2 class="section-title">one last thing...</h2>
+  <p class="subtitle">i have something else for you</p>
 
-  <div class="hidden-message" id="surprise">
+  <button class="btn" onclick="showSurprise()">
+    click for a surprise ♡
+  </button>
+
+  <div class="hidden" id="surprise">
     <p>HAPPY NEW YEAR!! 🎉</p>
-    <p>I'm glad you're part of my story. ♡</p>
+    <p>Thank you for being part of my story.</p>
+    <p>Here's to more laughs, more memories and more chaos.</p>
+    <p>Love you lots ♡</p>
+    <p>✧･ﾟ: *✧･ﾟ:* </p>
   </div>
 </section>
 
 <footer>
   made with love & a little bit of chaos ♡
-  <p>see you in 2027!</p>
+  <p>see you in 2027! ✿</p>
 </footer>
 
 <script>
-function showMessage() {
-  document.getElementById("surprise").style.display = "block";
+function showSurprise() {
+  const message = document.getElementById("surprise");
+
+  if (message.style.display === "block") {
+    message.style.display = "none";
+  } else {
+    message.style.display = "block";
+    message.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
 }
 </script>
 
