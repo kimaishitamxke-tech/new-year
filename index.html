@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,823 +10,566 @@
 
 <style>
 :root {
-  --pink: #ffc8d9;
-  --pink2: #ffe3ec;
-  --purple: #d9c9ff;
-  --yellow: #fff0a8;
-  --mint: #c8f0d8;
-  --blue: #c8e5ff;
-  --ink: #51445b;
-  --paper: #fffaf2;
+  --pink:#ffc8d9;
+  --pink2:#ffe3ec;
+  --purple:#d9c9ff;
+  --yellow:#fff0a8;
+  --mint:#c8f0d8;
+  --blue:#c8e5ff;
+  --ink:#51445b;
+  --paper:#fffaf2;
 }
 
-* { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
+* {box-sizing:border-box}
+html {scroll-behavior:smooth;scroll-padding-top:80px}
 body {
-  margin: 0;
-  background: #fff9f3;
-  color: var(--ink);
-  font-family: 'Quicksand', sans-serif;
-  overflow-x: hidden;
+  margin:0;
+  background:#fff9f3;
+  color:var(--ink);
+  font-family:'Quicksand',sans-serif;
+  overflow-x:hidden;
 }
-
 body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 10;
-  opacity: .13;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:10;
+  opacity:.10;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
 }
+a {color:inherit;text-decoration:none}
+button {font:inherit;cursor:pointer}
 
-a { color: inherit; text-decoration: none; }
-
-button { font: inherit; cursor: pointer; }
-
+/* NAVIGATION */
 nav {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  padding: 15px 6%;
-  background: #fffaf2eF;
-  border-bottom: 2px dashed #e7cbd7;
-  backdrop-filter: blur(12px);
+  position:sticky;
+  top:0;
+  z-index:20;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  padding:15px 5%;
+  background:#fffaf2ef;
+  border-bottom:2px dashed #e7cbd7;
+  backdrop-filter:blur(12px);
 }
-
 .logo {
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-  font-size: 22px;
-  font-weight: 600;
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-size:21px;
+  font-weight:600;
 }
-
 .navlinks {
-  display: flex;
-  gap: 22px;
-  font-size: 12px;
-  font-weight: 700;
+  display:flex;
+  flex-wrap:wrap;
+  gap:15px;
+  font-size:10px;
+  font-weight:700;
 }
+.navlinks a:hover {color:#dc83a5}
 
-.navlinks a:hover { color: #dc83a5; }
-
+/* HERO */
 .hero {
-  min-height: 680px;
-  padding: 85px 7% 100px;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
+  min-height:680px;
+  padding:85px 7% 100px;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
   background:
-    radial-gradient(ellipse at 15% 20%, #ffe1ed 0 15%, transparent 38%),
-    radial-gradient(ellipse at 85% 25%, #e2d7ff 0 15%, transparent 40%),
-    radial-gradient(ellipse at 50% 95%, #fff0b8 0 18%, transparent 42%),
+    radial-gradient(ellipse at 15% 20%,#ffe1ed 0 15%,transparent 38%),
+    radial-gradient(ellipse at 85% 25%,#e2d7ff 0 15%,transparent 40%),
+    radial-gradient(ellipse at 50% 95%,#fff0b8 0 18%,transparent 42%),
     #fffaf2;
-  overflow: hidden;
+  overflow:hidden;
 }
-
 .eyebrow {
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 3px;
-  background: white;
-  padding: 10px 17px;
-  border: 1px solid #e9d6df;
-  border-radius: 30px;
-  transform: rotate(-3deg);
+  font-family:'DM Mono',monospace;
+  font-size:11px;
+  letter-spacing:3px;
+  background:white;
+  padding:10px 17px;
+  border:1px solid #e9d6df;
+  border-radius:30px;
+  transform:rotate(-3deg);
 }
-
 .hero h1 {
-  max-width: 900px;
-  margin: 25px auto 15px;
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(55px, 10vw, 115px);
-  line-height: .98;
-  font-weight: 500;
-  letter-spacing: -5px;
+  max-width:900px;
+  margin:25px auto 15px;
+  font-family:'Playfair Display',serif;
+  font-size:clamp(55px,10vw,115px);
+  line-height:.98;
+  font-weight:500;
+  letter-spacing:-5px;
 }
-
-.hero h1 span {
-  color: #e68eae;
-  font-style: italic;
-}
-
-.hero p {
-  max-width: 470px;
-  line-height: 1.9;
-  font-size: 14px;
-}
-
+.hero h1 span,.final-page h2 span {color:#e68eae;font-style:italic}
+.hero p {max-width:470px;line-height:1.9;font-size:14px}
 .hero-button {
-  margin-top: 25px;
-  padding: 14px 27px;
-  border: 2px solid var(--ink);
-  border-radius: 30px;
-  background: var(--yellow);
-  font-weight: 700;
-  box-shadow: 5px 5px 0 var(--ink);
-  transition: .2s;
+  display:inline-block;
+  margin-top:25px;
+  padding:14px 27px;
+  border:2px solid var(--ink);
+  border-radius:30px;
+  background:var(--yellow);
+  font-weight:700;
+  box-shadow:5px 5px 0 var(--ink);
+  transition:.2s;
 }
-
 .hero-button:hover {
-  transform: translate(3px, 3px);
-  box-shadow: 2px 2px 0 var(--ink);
+  transform:translate(3px,3px);
+  box-shadow:2px 2px 0 var(--ink);
 }
-
 .floating {
-  position: absolute;
-  font-size: clamp(30px, 5vw, 65px);
-  animation: float 4s ease-in-out infinite;
+  position:absolute;
+  font-size:clamp(30px,5vw,65px);
+  animation:float 4s ease-in-out infinite;
 }
-
-.f1 { top: 13%; left: 10%; transform: rotate(-15deg); }
-.f2 { top: 20%; right: 12%; animation-delay: 1s; }
-.f3 { bottom: 15%; left: 14%; animation-delay: 2s; }
-.f4 { bottom: 18%; right: 12%; animation-delay: .5s; }
-
+.f1 {top:13%;left:10%}
+.f2 {top:20%;right:12%;animation-delay:1s}
+.f3 {bottom:15%;left:14%;animation-delay:2s}
+.f4 {bottom:18%;right:12%;animation-delay:.5s}
 @keyframes float {
-  0%,100% { translate: 0 0; }
-  50% { translate: 0 -13px; }
+  0%,100% {translate:0 0}
+  50% {translate:0 -13px}
 }
 
-.tape {
-  position: absolute;
-  width: 90px;
-  height: 25px;
-  background: #f5d3a8aa;
-  transform: rotate(-12deg);
-  top: -10px;
-  left: 35%;
-}
-
-.section {
-  padding: 95px 7%;
-  position: relative;
-}
-
-.section-heading {
-  text-align: center;
-  margin-bottom: 50px;
-}
-
+/* GENERAL SECTIONS */
+.section {padding:95px 7%;position:relative}
+.section-heading {text-align:center;margin-bottom:50px}
 .section-heading small {
-  font-family: 'DM Mono', monospace;
-  letter-spacing: 3px;
-  font-size: 10px;
-  color: #bd809b;
+  font-family:'DM Mono',monospace;
+  letter-spacing:3px;
+  font-size:10px;
+  color:#bd809b;
 }
-
 .section-heading h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(38px, 6vw, 65px);
-  font-weight: 500;
-  margin: 12px 0;
+  font-family:'Playfair Display',serif;
+  font-size:clamp(38px,6vw,65px);
+  font-weight:500;
+  margin:12px 0;
 }
+.section-heading p {font-size:13px;line-height:1.8}
 
-.section-heading p {
-  font-size: 13px;
-  line-height: 1.8;
-}
-
+/* INTRO */
 .intro {
-  background: var(--pink2);
-  transform: rotate(-1deg);
-  margin: 20px -15px;
-  padding: 70px 7%;
-  border-top: 2px dashed #e4a9bf;
-  border-bottom: 2px dashed #e4a9bf;
+  background:var(--pink2);
+  transform:rotate(-1deg);
+  margin:20px -15px;
+  padding:70px 7%;
+  border-top:2px dashed #e4a9bf;
+  border-bottom:2px dashed #e4a9bf;
 }
-
-.intro-inner {
-  max-width: 850px;
-  margin: auto;
-  text-align: center;
-}
-
+.intro-inner {max-width:850px;margin:auto;text-align:center}
 .intro h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(35px, 6vw, 60px);
-  font-weight: 500;
-  font-style: italic;
+  font-family:'Playfair Display',serif;
+  font-size:clamp(35px,6vw,60px);
+  font-weight:500;
+  font-style:italic;
 }
+.intro p {font-size:15px;line-height:2}
 
-.intro p {
-  font-size: 15px;
-  line-height: 2;
-}
-
-.photo-section {
-  background: #fffaf2;
-}
-
+/* PHOTOS */
+.photo-section {background:#fffaf2}
 .photo-grid {
-  max-width: 1100px;
-  margin: auto;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 35px;
+  max-width:1100px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:35px;
 }
-
 .polaroid {
-  background: white;
-  padding: 12px 12px 22px;
-  box-shadow: 2px 7px 18px #8d71821c;
-  border: 1px solid #eee3e8;
-  position: relative;
-  transition: .3s;
+  background:white;
+  padding:12px 12px 22px;
+  box-shadow:2px 7px 18px #8d71821c;
+  border:1px solid #eee3e8;
+  position:relative;
+  transition:.3s;
 }
-
-.polaroid:nth-child(odd) { transform: rotate(-3deg); }
-.polaroid:nth-child(even) { transform: rotate(3deg); }
-.polaroid:hover {
-  transform: rotate(0) translateY(-10px) scale(1.03);
-  z-index: 2;
-}
-
+.polaroid:nth-child(odd) {transform:rotate(-3deg)}
+.polaroid:nth-child(even) {transform:rotate(3deg)}
+.polaroid:hover {transform:rotate(0) translateY(-10px) scale(1.03);z-index:2}
 .photo {
-  height: 220px;
-  background: linear-gradient(135deg, #ffdce8, #dcd3ff, #d0f1e0);
-  position: relative;
-  overflow: hidden;
+  height:220px;
+  background:linear-gradient(135deg,#ffdce8,#dcd3ff,#d0f1e0);
+  position:relative;
+  overflow:hidden;
 }
-
 .photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  position: absolute;
-  inset: 0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  position:absolute;
+  inset:0;
 }
-
 .photo-placeholder {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 32px;
+  position:absolute;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  gap:8px;
+  font-size:32px;
 }
-
-.photo-placeholder span {
-  font-size: 11px;
-  font-weight: 700;
-}
-
+.photo-placeholder span {font-size:11px;font-weight:700}
 .caption {
-  font-family: 'Playfair Display', serif;
-  text-align: center;
-  margin-top: 17px;
-  font-size: 19px;
-  font-style: italic;
+  font-family:'Playfair Display',serif;
+  text-align:center;
+  margin-top:17px;
+  font-size:19px;
+  font-style:italic;
 }
+.sticker {position:absolute;right:-13px;top:-20px;font-size:35px;z-index:2}
 
-.sticker {
-  position: absolute;
-  right: -13px;
-  top: -20px;
-  font-size: 35px;
-  z-index: 2;
-}
-
-.archive {
-  background: var(--purple);
-}
-
+/* MEMORY ARCHIVE */
+.archive {background:var(--purple)}
 .archive-grid {
-  max-width: 1050px;
-  margin: auto;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  max-width:1050px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
 }
-
 .memory-card {
-  min-height: 230px;
-  padding: 25px;
-  background: #fffaf4;
-  border: 2px solid var(--ink);
-  box-shadow: 6px 6px 0 var(--ink);
-  transform: rotate(-1deg);
-  transition: .25s;
+  min-height:230px;
+  padding:25px;
+  background:#fffaf4;
+  border:2px solid var(--ink);
+  box-shadow:6px 6px 0 var(--ink);
+  transform:rotate(-1deg);
+  transition:.25s;
 }
-
-.memory-card:nth-child(2) {
-  background: var(--yellow);
-  transform: rotate(2deg);
-}
-
-.memory-card:nth-child(3) {
-  background: var(--mint);
-  transform: rotate(-2deg);
-}
-
-.memory-card:hover { transform: rotate(0) translateY(-7px); }
-
-.memory-card .number {
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-}
-
+.memory-card:nth-child(2) {background:var(--yellow);transform:rotate(2deg)}
+.memory-card:nth-child(3) {background:var(--mint);transform:rotate(-2deg)}
+.memory-card:hover {transform:rotate(0) translateY(-7px)}
+.number {font-family:'DM Mono',monospace;font-size:11px}
 .memory-card h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 28px;
-  font-weight: 500;
+  font-family:'Playfair Display',serif;
+  font-size:28px;
+  font-weight:500;
 }
+.memory-card p {font-size:13px;line-height:1.8}
 
-.memory-card p {
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-.letter-section {
-  background: #fff0b8;
-  text-align: center;
-}
-
+/* ORIGINAL LETTER */
+.letter-section {background:#fff0b8;text-align:center}
 .letter {
-  max-width: 650px;
-  margin: auto;
-  background: #fffdf7;
-  border: 2px solid #e9cda2;
-  padding: 45px 35px;
-  box-shadow: 9px 10px 0 #d5ad80;
-  transform: rotate(-1deg);
-  position: relative;
+  max-width:650px;
+  margin:auto;
+  background:#fffdf7;
+  border:2px solid #e9cda2;
+  padding:45px 35px;
+  box-shadow:9px 10px 0 #d5ad80;
+  transform:rotate(-1deg);
+  position:relative;
 }
-
-.letter h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 37px;
-  font-weight: 500;
+.letter h2 {font-family:'Playfair Display',serif;font-size:37px;font-weight:500}
+.letter p {font-size:14px;line-height:2}
+.letter button,.open-card button,.envelope-card button {
+  background:var(--pink);
+  border:2px solid var(--ink);
+  padding:12px 22px;
+  border-radius:25px;
+  font-weight:700;
+  margin-top:15px;
 }
-
-.letter p {
-  font-size: 14px;
-  line-height: 2;
-}
-
-.letter button {
-  background: var(--pink);
-  border: 2px solid var(--ink);
-  padding: 12px 22px;
-  border-radius: 25px;
-  font-weight: 700;
-  margin-top: 15px;
-}
-
 .hidden-message {
-  display: none;
-  margin-top: 25px;
-  padding: 20px;
-  background: var(--pink2);
-  border-radius: 15px;
-  line-height: 2;
+  display:none;
+  margin-top:25px;
+  padding:20px;
+  background:var(--pink2);
+  border-radius:15px;
+  line-height:2;
 }
+.hidden-message.show {display:block}
 
-.hidden-message.show { display: block; }
-
-.song-section {
-  background: var(--mint);
-}
-
-.song-list {
-  max-width: 750px;
-  margin: auto;
-  display: grid;
-  gap: 14px;
-}
-
+/* SONGS */
+.song-section {background:var(--mint)}
+.song-list {max-width:750px;margin:auto;display:grid;gap:14px}
 .song {
-  background: #fffdf8;
-  padding: 18px 23px;
-  border: 1px solid #c6dfce;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  gap: 17px;
+  background:#fffdf8;
+  padding:18px 23px;
+  border:1px solid #c6dfce;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  gap:17px;
 }
-
 .song-icon {
-  width: 45px;
-  height: 45px;
-  border-radius: 50%;
-  background: var(--pink);
-  display: grid;
-  place-items: center;
-  font-size: 20px;
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  background:var(--pink);
+  display:grid;
+  place-items:center;
+  font-size:20px;
 }
+.song strong {font-size:14px}
+.song small {display:block;margin-top:5px;font-size:11px}
 
-.song strong { font-size: 14px; }
-.song small { display: block; margin-top: 5px; font-size: 11px; }
-
-.final-page {
-  background:
-    radial-gradient(ellipse at 20% 20%, #ffdce8, transparent 40%),
-    radial-gradient(ellipse at 80% 80%, #d9d0ff, transparent 40%),
-    #fffaf2;
-  padding: 130px 7%;
-  text-align: center;
-  overflow: hidden;
-}
-
-.final-page h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(55px, 10vw, 105px);
-  line-height: 1;
-  font-weight: 500;
-  margin: 20px 0;
-}
-
-.final-page h2 span {
-  color: #dc87a8;
-  font-style: italic;
-}
-
-.final-page p {
-  max-width: 480px;
-  margin: auto;
-  line-height: 2;
-  font-size: 14px;
-}
-
-footer {
-  padding: 25px;
-  text-align: center;
-  background: #f8dce7;
-  font-size: 11px;
-  letter-spacing: 1px;
-}
-
-footer span { color: #c56c90; }
-
-@media (max-width: 750px) {
-  .navlinks { gap: 10px; font-size: 10px; }
-  .logo { font-size: 18px; }
-  .hero { min-height: 580px; }
-  .hero h1 { letter-spacing: -2px; }
-  .photo-grid { grid-template-columns: repeat(2, 1fr); gap: 22px; }
-  .photo { height: 180px; }
-  .archive-grid { grid-template-columns: 1fr; }
-  .section { padding: 70px 6%; }
-}
-
-@media (max-width: 450px) {
-  nav { padding: 13px 4%; }
-  .navlinks { gap: 8px; font-size: 9px; }
-  .photo-grid { grid-template-columns: 1fr; max-width: 300px; }
-  .photo { height: 250px; }
-  .letter { padding: 35px 20px; }
-}
-  
-/* ===== NEW MAXIMALIST SCRAPBOOK DESIGN ===== */
-
-.extra-nav {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 15px;
-  background: #fff0f5;
-  border-bottom: 2px dashed #e5bfd0;
-}
-
-.extra-nav a {
-  background: white;
-  padding: 9px 15px;
-  border: 1px solid #e6c8d7;
-  border-radius: 25px;
-  font-size: 11px;
-  font-weight: 700;
-  transition: .2s;
-}
-
-.extra-nav a:hover {
-  background: var(--yellow);
-  transform: rotate(-3deg) scale(1.05);
-}
-
+/* SECRET LETTERS */
 .secret-section {
   background:
-    radial-gradient(circle at 10% 20%, #ffe1ec, transparent 35%),
-    radial-gradient(circle at 90% 80%, #d9eaff, transparent 35%),
+    radial-gradient(circle at 10% 20%,#ffe1ec,transparent 35%),
+    radial-gradient(circle at 90% 80%,#d9eaff,transparent 35%),
     #fffaf2;
 }
-
 .envelope-grid {
-  max-width: 1000px;
-  margin: auto;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
+  max-width:1000px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
 }
-
 .envelope-card {
-  background: #fff;
-  border: 2px dashed #dba9c0;
-  padding: 30px 20px;
-  text-align: center;
-  border-radius: 12px;
-  box-shadow: 6px 7px 0 #f2d3df;
-  transform: rotate(-2deg);
-  transition: .25s;
+  background:#fff;
+  border:2px dashed #dba9c0;
+  padding:30px 20px;
+  text-align:center;
+  border-radius:12px;
+  box-shadow:6px 7px 0 #f2d3df;
+  transform:rotate(-2deg);
+  transition:.25s;
 }
-
-.envelope-card:nth-child(2) {
-  background: #f0eaff;
-  transform: rotate(2deg);
-}
-
-.envelope-card:nth-child(3) {
-  background: #fff3bd;
-  transform: rotate(-1deg);
-}
-
-.envelope-card:hover {
-  transform: translateY(-8px) rotate(0);
-}
-
-.envelope-icon {
-  font-size: 55px;
-  margin-bottom: 12px;
-}
-
+.envelope-card:nth-child(2) {background:#f0eaff;transform:rotate(2deg)}
+.envelope-card:nth-child(3) {background:#fff3bd;transform:rotate(-1deg)}
+.envelope-card:hover {transform:translateY(-8px) rotate(0)}
+.envelope-icon {font-size:55px;margin-bottom:12px}
 .envelope-card h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 23px;
-  font-weight: 500;
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+  font-weight:500;
 }
-
-.envelope-card button,
-.open-card button,
-.surprise-button {
-  border: 2px solid var(--ink);
-  background: var(--pink);
-  border-radius: 25px;
-  padding: 11px 19px;
-  font-weight: 700;
-  margin-top: 12px;
-}
-
 .envelope-message {
-  display: none;
-  background: white;
-  padding: 17px;
-  margin-top: 18px;
-  border-radius: 12px;
-  font-size: 13px;
-  line-height: 1.9;
+  display:none;
+  background:white;
+  padding:17px;
+  margin-top:18px;
+  border-radius:12px;
+  font-size:13px;
+  line-height:1.9;
 }
+.envelope-message.show {display:block}
 
-.envelope-message.show {
-  display: block;
-}
-
-.timeline-section {
-  background: #e5f4e9;
-}
-
+/* TIMELINE */
+.timeline-section {background:#e5f4e9}
 .timeline {
-  max-width: 750px;
-  margin: auto;
-  position: relative;
-  padding-left: 35px;
-  border-left: 3px dashed #a5cbb2;
+  max-width:750px;
+  margin:auto;
+  position:relative;
+  padding-left:35px;
+  border-left:3px dashed #a5cbb2;
 }
-
 .timeline-item {
-  background: #fffdf7;
-  padding: 25px;
-  margin-bottom: 28px;
-  border-radius: 15px;
-  border: 1px solid #d3e5d7;
-  box-shadow: 6px 6px 0 #b8d9c1;
-  position: relative;
+  background:#fffdf7;
+  padding:25px;
+  margin-bottom:28px;
+  border-radius:15px;
+  border:1px solid #d3e5d7;
+  box-shadow:6px 6px 0 #b8d9c1;
+  position:relative;
 }
-
 .timeline-item::before {
-  content: "♡";
-  position: absolute;
-  left: -49px;
-  top: 20px;
-  background: #ffc8d9;
-  border: 2px solid var(--ink);
-  border-radius: 50%;
-  width: 25px;
-  height: 25px;
-  display: grid;
-  place-items: center;
+  content:"♡";
+  position:absolute;
+  left:-49px;
+  top:20px;
+  background:#ffc8d9;
+  border:2px solid var(--ink);
+  border-radius:50%;
+  width:25px;
+  height:25px;
+  display:grid;
+  place-items:center;
 }
-
 .timeline-date {
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
-  color: #b16e8c;
-  letter-spacing: 2px;
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  color:#b16e8c;
+  letter-spacing:2px;
 }
-
 .timeline-item h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 26px;
-  font-weight: 500;
-  margin: 10px 0;
+  font-family:'Playfair Display',serif;
+  font-size:26px;
+  font-weight:500;
+  margin:10px 0;
 }
+.timeline-item p {font-size:13px;line-height:1.9}
 
-.timeline-item p {
-  font-size: 13px;
-  line-height: 1.9;
-}
-
-.mystery-section {
-  text-align: center;
-  background: #f1eaff;
-}
-
+/* MYSTERY SURPRISE */
+.mystery-section {text-align:center;background:#f1eaff}
 .mystery-box {
-  max-width: 650px;
-  margin: auto;
-  background: white;
-  border: 2px solid var(--ink);
-  padding: 40px 25px;
-  box-shadow: 9px 9px 0 #c8b9ed;
-  transform: rotate(-1deg);
+  max-width:650px;
+  margin:auto;
+  background:white;
+  border:2px solid var(--ink);
+  padding:40px 25px;
+  box-shadow:9px 9px 0 #c8b9ed;
+  transform:rotate(-1deg);
 }
-
-.mystery-box .gift {
-  font-size: 75px;
-}
-
+.gift {font-size:75px}
 .mystery-box h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 30px;
-  font-weight: 500;
+  font-family:'Playfair Display',serif;
+  font-size:30px;
+  font-weight:500;
 }
-
 .surprise-button {
-  background: var(--yellow);
-  font-size: 13px;
-  box-shadow: 4px 4px 0 var(--ink);
+  border:2px solid var(--ink);
+  background:var(--yellow);
+  border-radius:25px;
+  padding:13px 20px;
+  font-weight:700;
+  margin-top:12px;
+  box-shadow:4px 4px 0 var(--ink);
 }
-
 .surprise-result {
-  display: none;
-  margin-top: 25px;
-  padding: 22px;
-  background: #ffe5ef;
-  border-radius: 15px;
-  font-family: 'Playfair Display', serif;
-  font-size: 21px;
-  line-height: 1.7;
+  display:none;
+  margin-top:25px;
+  padding:22px;
+  background:#ffe5ef;
+  border-radius:15px;
+  font-family:'Playfair Display',serif;
+  font-size:21px;
+  line-height:1.7;
 }
-
-.surprise-result.show {
-  display: block;
-  animation: popIn .35s ease;
-}
-
+.surprise-result.show {display:block;animation:popIn .35s ease}
 @keyframes popIn {
-  from { opacity: 0; transform: scale(.8); }
-  to { opacity: 1; transform: scale(1); }
+  from {opacity:0;transform:scale(.8)}
+  to {opacity:1;transform:scale(1)}
 }
 
-.magazine-section {
-  background: #fff0b8;
-}
-
+/* MAGAZINE */
+.magazine-section {background:#fff0b8}
 .magazine-cover {
-  max-width: 750px;
-  margin: auto;
-  padding: 35px;
-  background: #ffc8d9;
-  border: 3px solid var(--ink);
-  box-shadow: 10px 10px 0 #d5b0bd;
-  transform: rotate(1deg);
-  text-align: center;
-  position: relative;
+  max-width:750px;
+  margin:auto;
+  padding:35px;
+  background:#ffc8d9;
+  border:3px solid var(--ink);
+  box-shadow:10px 10px 0 #d5b0bd;
+  transform:rotate(1deg);
+  text-align:center;
 }
-
 .magazine-top {
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 3px;
+  font-family:'DM Mono',monospace;
+  font-size:11px;
+  letter-spacing:3px;
 }
-
 .magazine-cover h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(42px, 8vw, 75px);
-  line-height: 1;
-  margin: 20px 0;
+  font-family:'Playfair Display',serif;
+  font-size:clamp(42px,8vw,75px);
+  line-height:1;
+  margin:20px 0;
 }
-
 .award-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
-  margin-top: 25px;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+  margin-top:25px;
 }
-
 .award {
-  background: #fffaf2;
-  border: 2px dashed #d8a9bc;
-  padding: 20px 10px;
-  border-radius: 10px;
+  background:#fffaf2;
+  border:2px dashed #d8a9bc;
+  padding:20px 10px;
+  border-radius:10px;
 }
-
-.award span {
-  font-size: 30px;
-}
-
+.award span {font-size:30px}
 .award h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 19px;
-  font-weight: 500;
-  margin: 8px 0;
+  font-family:'Playfair Display',serif;
+  font-size:19px;
+  font-weight:500;
+  margin:8px 0;
 }
+.award p {font-size:11px;line-height:1.7}
 
-.award p {
-  font-size: 11px;
-  line-height: 1.7;
-}
-
-.open-section {
-  background: #dcecff;
-}
-
+/* OPEN WHEN */
+.open-section {background:#dcecff}
 .open-grid {
-  max-width: 950px;
-  margin: auto;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  max-width:950px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
 }
-
 .open-card {
-  background: #fffdf7;
-  padding: 25px 18px;
-  text-align: center;
-  border: 2px solid var(--ink);
-  box-shadow: 5px 5px 0 #9dbbdc;
-  border-radius: 10px;
+  background:#fffdf7;
+  padding:25px 18px;
+  text-align:center;
+  border:2px solid var(--ink);
+  box-shadow:5px 5px 0 #9dbbdc;
+  border-radius:10px;
 }
-
-.open-card:nth-child(2) {
-  background: #f4eaff;
-}
-
-.open-card:nth-child(3) {
-  background: #e2f5e8;
-}
-
+.open-card:nth-child(2) {background:#f4eaff}
+.open-card:nth-child(3) {background:#e2f5e8}
 .open-card h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 23px;
-  font-weight: 500;
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+  font-weight:500;
 }
-
-.open-card p {
-  font-size: 13px;
-  line-height: 1.8;
-}
-
+.open-card p {font-size:13px;line-height:1.8}
 .open-note {
-  display: none;
-  margin-top: 15px;
-  padding: 15px;
-  background: white;
-  border-radius: 10px;
-  font-size: 13px;
-  line-height: 1.8;
+  display:none;
+  margin-top:15px;
+  padding:15px;
+  background:white;
+  border-radius:10px;
+  font-size:13px;
+  line-height:1.8;
 }
+.open-note.show {display:block}
 
-.open-note.show {
-  display: block;
+/* FINAL PAGE */
+.final-page {
+  background:
+    radial-gradient(ellipse at 20% 20%,#ffdce8,transparent 40%),
+    radial-gradient(ellipse at 80% 80%,#d9d0ff,transparent 40%),
+    #fffaf2;
+  padding:130px 7%;
+  text-align:center;
+  overflow:hidden;
 }
-
-@media (max-width: 750px) {
-  .envelope-grid,
-  .open-grid {
-    grid-template-columns: 1fr;
-    max-width: 350px;
-  }
-
-  .award-grid {
-    grid-template-columns: 1fr 1fr;
-  }
+.final-page h2 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(55px,10vw,105px);
+  line-height:1;
+  font-weight:500;
+  margin:20px 0;
 }
+.final-page p {
+  max-width:480px;
+  margin:auto;
+  line-height:2;
+  font-size:14px;
+}
+footer {
+  padding:25px;
+  text-align:center;
+  background:#f8dce7;
+  font-size:11px;
+  letter-spacing:1px;
+}
+footer span {color:#c56c90}
 
-@media (max-width: 450px) {
-  .magazine-cover {
-    padding: 20px 12px;
-  }
+/* MOBILE */
+@media(max-width:750px) {
+  nav {align-items:flex-start;flex-direction:column}
+  .navlinks {gap:12px;font-size:10px}
+  .hero {min-height:580px}
+  .hero h1 {letter-spacing:-2px}
+  .photo-grid {grid-template-columns:repeat(2,1fr);gap:22px}
+  .photo {height:180px}
+  .archive-grid {grid-template-columns:1fr}
+  .envelope-grid,.open-grid {grid-template-columns:1fr;max-width:350px}
+  .section {padding:70px 6%}
+}
+@media(max-width:450px) {
+  .photo-grid {grid-template-columns:1fr;max-width:300px}
+  .photo {height:250px}
+  .letter {padding:35px 20px}
+  .magazine-cover {padding:20px 12px}
 }
 </style>
 </head>
@@ -837,26 +581,24 @@ footer span { color: #c56c90; }
   <div class="navlinks">
     <a href="#photos">PHOTOS</a>
     <a href="#archive">MEMORIES</a>
-    <a href="#letter">LETTER</a>
+    <a href="#timeline">TIMELINE</a>
+    <a href="#secretletters">LETTERS</a>
     <a href="#songs">SONGS</a>
   </div>
 </nav>
 
-<header class="hero">
+<header class="hero" id="top">
   <div class="floating f1">✿</div>
   <div class="floating f2">♡</div>
   <div class="floating f3">🧸</div>
   <div class="floating f4">✧</div>
 
   <div class="eyebrow">A LITTLE SCRAPBOOK OF US · 2026</div>
-
   <h1>Life is better<br>with <span>you.</span></h1>
-
   <p>
     A tiny corner of the internet dedicated to our friendship,
     our silly moments, our memories and everything in between.
   </p>
-
   <a class="hero-button" href="#photos">OPEN OUR SCRAPBOOK ↓</a>
 </header>
 
@@ -874,6 +616,7 @@ footer span { color: #c56c90; }
   </div>
 </section>
 
+<!-- PHOTO DUMP -->
 <section class="section photo-section" id="photos">
   <div class="section-heading">
     <small>01 — THE PHOTO DUMP</small>
@@ -882,7 +625,6 @@ footer span { color: #c56c90; }
   </div>
 
   <div class="photo-grid">
-
     <div class="polaroid">
       <span class="sticker">🌷</span>
       <div class="photo">
@@ -936,10 +678,10 @@ footer span { color: #c56c90; }
       </div>
       <div class="caption">more memories to come</div>
     </div>
-
   </div>
 </section>
 
+<!-- FRIENDSHIP ARCHIVE -->
 <section class="section archive" id="archive">
   <div class="section-heading">
     <small>02 — THE FRIENDSHIP ARCHIVE</small>
@@ -948,7 +690,6 @@ footer span { color: #c56c90; }
   </div>
 
   <div class="archive-grid">
-
     <article class="memory-card">
       <div class="number">MEMORY NO. 001 ✧</div>
       <h3>The inside jokes</h3>
@@ -969,10 +710,10 @@ footer span { color: #c56c90; }
       <p>Every ordinary day somehow becomes a memory worth keeping.</p>
       <div style="font-size:25px">🦋 ☁️</div>
     </article>
-
   </div>
 </section>
 
+<!-- ORIGINAL LETTER -->
 <section class="section letter-section" id="letter">
   <div class="section-heading">
     <small>03 — SOMETHING FROM THE HEART</small>
@@ -987,7 +728,6 @@ footer span { color: #c56c90; }
       Thank you for all the laughs, the memories, the random moments
       and for being part of my story.
     </p>
-
     <button onclick="openLetter()">OPEN YOUR LITTLE SURPRISE ♡</button>
 
     <div class="hidden-message" id="secret">
@@ -1000,6 +740,7 @@ footer span { color: #c56c90; }
   </div>
 </section>
 
+<!-- SONGS -->
 <section class="section song-section" id="songs">
   <div class="section-heading">
     <small>04 — OUR LITTLE SOUNDTRACK</small>
@@ -1012,12 +753,10 @@ footer span { color: #c56c90; }
       <div class="song-icon">🎧</div>
       <div><strong>Song number one</strong><small>Our favourite song ♡</small></div>
     </div>
-
     <div class="song">
       <div class="song-icon">🎀</div>
       <div><strong>Song number two</strong><small>The happy memories song</small></div>
     </div>
-
     <div class="song">
       <div class="song-icon">☁️</div>
       <div><strong>Song number three</strong><small>A little bit of nostalgia</small></div>
@@ -1025,9 +764,188 @@ footer span { color: #c56c90; }
   </div>
 </section>
 
+<!-- 05 SECRET LETTERS -->
+<section class="section secret-section" id="secretletters">
+  <div class="section-heading">
+    <small>05 — LITTLE SECRETS</small>
+    <h2>Letters just for you.</h2>
+    <p>Pick an envelope and discover a little message.</p>
+  </div>
+
+  <div class="envelope-grid">
+    <article class="envelope-card">
+      <div class="envelope-icon">💌</div>
+      <h3>A little reminder</h3>
+      <p>Something you should never forget.</p>
+      <button onclick="toggleNote('envelope1')">OPEN LETTER ♡</button>
+      <div class="envelope-message" id="envelope1">
+        You are appreciated more than you know. Never forget how special your presence is. ♡
+      </div>
+    </article>
+
+    <article class="envelope-card">
+      <div class="envelope-icon">🎀</div>
+      <h3>A happy thought</h3>
+      <p>A tiny reason to smile today.</p>
+      <button onclick="toggleNote('envelope2')">OPEN LETTER ♡</button>
+      <div class="envelope-message" id="envelope2">
+        Somewhere out there, someone is very glad that your paths crossed. And that's a lovely thing. 🌷
+      </div>
+    </article>
+
+    <article class="envelope-card">
+      <div class="envelope-icon">🧸</div>
+      <h3>For our future</h3>
+      <p>A message for memories yet to come.</p>
+      <button onclick="toggleNote('envelope3')">OPEN LETTER ♡</button>
+      <div class="envelope-message" id="envelope3">
+        Here's to more random conversations, silly jokes, little adventures and unforgettable moments. ♡
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 06 FRIENDSHIP TIMELINE -->
+<section class="section timeline-section" id="timeline">
+  <div class="section-heading">
+    <small>06 — OUR STORY</small>
+    <h2>A timeline of us.</h2>
+    <p>Little chapters from our friendship story.</p>
+  </div>
+
+  <div class="timeline">
+    <article class="timeline-item">
+      <div class="timeline-date">CHAPTER 01 · THE BEGINNING</div>
+      <h3>When it all started ✿</h3>
+      <p>Every friendship has a beginning. This is where our little story started.</p>
+    </article>
+
+    <article class="timeline-item">
+      <div class="timeline-date">CHAPTER 02 · THE CHAOS</div>
+      <h3>The unforgettable moments</h3>
+      <p>All the random things, funny conversations and memories that made us laugh.</p>
+    </article>
+
+    <article class="timeline-item">
+      <div class="timeline-date">CHAPTER 03 · RIGHT NOW</div>
+      <h3>Still making memories ♡</h3>
+      <p>Another chapter, another collection of moments worth keeping.</p>
+    </article>
+
+    <article class="timeline-item">
+      <div class="timeline-date">CHAPTER 04 · TO BE CONTINUED</div>
+      <h3>Our next adventure</h3>
+      <p>The best part is that our story isn't finished yet.</p>
+    </article>
+  </div>
+</section>
+
+<!-- 07 MYSTERY SURPRISE -->
+<section class="section mystery-section" id="surprise">
+  <div class="section-heading">
+    <small>07 — A LITTLE SOMETHING</small>
+    <h2>What's your surprise?</h2>
+    <p>Click the button to reveal a random friendship message.</p>
+  </div>
+
+  <div class="mystery-box">
+    <div class="gift">🎁</div>
+    <h3>A mystery gift for you!</h3>
+    <p>Ready to discover what's inside?</p>
+    <button class="surprise-button" onclick="randomSurprise()">
+      UNWRAP YOUR SURPRISE ✨
+    </button>
+    <div class="surprise-result" id="surpriseResult"></div>
+  </div>
+</section>
+
+<!-- 08 FRIENDSHIP MAGAZINE -->
+<section class="section magazine-section" id="magazine">
+  <div class="section-heading">
+    <small>08 — SPECIAL EDITION</small>
+    <h2>The friendship magazine.</h2>
+    <p>Officially the most important magazine ever made.</p>
+  </div>
+
+  <div class="magazine-cover">
+    <div class="magazine-top">THE FRIENDSHIP TIMES · 2026 EDITION</div>
+    <h2>THE<br>BESTIES<br>ISSUE ♡</h2>
+    <p>Featuring the most iconic friendship in this little universe.</p>
+
+    <div class="award-grid">
+      <div class="award">
+        <span>🏆</span>
+        <h3>Best Laughs</h3>
+        <p>For all the moments that made us laugh.</p>
+      </div>
+      <div class="award">
+        <span>💬</span>
+        <h3>Best Conversations</h3>
+        <p>For conversations that never get boring.</p>
+      </div>
+      <div class="award">
+        <span>🌷</span>
+        <h3>Best Memories</h3>
+        <p>For the little moments worth remembering.</p>
+      </div>
+      <div class="award">
+        <span>💗</span>
+        <h3>Friendship Award</h3>
+        <p>For being part of this little universe.</p>
+      </div>
+    </div>
+
+    <p style="font-family:'DM Mono',monospace;font-size:10px;margin-top:30px">
+      LIMITED EDITION · ONLY ONE COPY ♡
+    </p>
+  </div>
+</section>
+
+<!-- 09 OPEN WHEN LETTERS -->
+<section class="section open-section" id="openwhen">
+  <div class="section-heading">
+    <small>09 — READ WHENEVER YOU NEED IT</small>
+    <h2>Open when...</h2>
+    <p>Little notes for different kinds of days.</p>
+  </div>
+
+  <div class="open-grid">
+    <article class="open-card">
+      <div style="font-size:40px">☁️</div>
+      <h3>You're having a bad day</h3>
+      <p>A little reminder for difficult moments.</p>
+      <button onclick="toggleNote('open1')">OPEN NOTE</button>
+      <div class="open-note" id="open1">
+        Take things one step at a time. You deserve patience, kindness and time to rest. Tomorrow is another page. ♡
+      </div>
+    </article>
+
+    <article class="open-card">
+      <div style="font-size:40px">🌸</div>
+      <h3>You need a laugh</h3>
+      <p>A tiny dose of happiness.</p>
+      <button onclick="toggleNote('open2')">OPEN NOTE</button>
+      <div class="open-note" id="open2">
+        Remember all our random moments? Honestly, some of them deserve their own comedy show. 😭
+      </div>
+    </article>
+
+    <article class="open-card">
+      <div style="font-size:40px">💗</div>
+      <h3>You need a reminder</h3>
+      <p>Something important to remember.</p>
+      <button onclick="toggleNote('open3')">OPEN NOTE</button>
+      <div class="open-note" id="open3">
+        You matter. You are appreciated. And you deserve all the good things life has to offer. ♡
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- FINAL PAGE -->
 <section class="final-page">
   <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px">
-    05 — END OF THIS CHAPTER
+    10 — END OF THIS CHAPTER
   </div>
 
   <h2>To more<br><span>memories.</span></h2>
@@ -1040,9 +958,7 @@ footer span { color: #c56c90; }
 
   <div style="font-size:45px;margin-top:35px">♡ ✿ 🧸 ✧</div>
 
-  <a class="hero-button" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
-    BACK TO THE BEGINNING ↑
-  </a>
+  <a class="hero-button" href="#top">BACK TO THE BEGINNING ↑</a>
 </section>
 
 <footer>
@@ -1053,6 +969,31 @@ footer span { color: #c56c90; }
 function openLetter() {
   const message = document.getElementById('secret');
   message.classList.toggle('show');
+}
+
+function toggleNote(id) {
+  const note = document.getElementById(id);
+  if (note) {
+    note.classList.toggle('show');
+  }
+}
+
+function randomSurprise() {
+  const surprises = [
+    "You are one of the best things in this little universe. ♡",
+    "Reminder: you deserve all the happiness in the world! 🌷",
+    "Another day, another reason to be grateful for our friendship. 🎀",
+    "If memories were stars, our scrapbook would light up the whole sky. ✨",
+    "Thank you for being part of my favourite memories. 💗",
+    "Plot twist: there are still so many adventures waiting for us! 🧸",
+    "Sending you a little imaginary bouquet of flowers. 💐"
+  ];
+
+  const result = document.getElementById('surpriseResult');
+  const randomIndex = Math.floor(Math.random() * surprises.length);
+
+  result.textContent = surprises[randomIndex];
+  result.classList.add('show');
 }
 </script>
 
