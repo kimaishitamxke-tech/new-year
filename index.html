@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,505 +6,713 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>our little universe ♡</title>
 
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Kalam:wght@400;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-* { box-sizing: border-box; }
-
 :root {
-  --pink: #ffc9dc;
-  --blue: #c9e8ff;
-  --yellow: #fff0a9;
-  --purple: #e3d4ff;
-  --green: #d6f0ce;
+  --pink: #ffc8d9;
+  --pink2: #ffe3ec;
+  --purple: #d9c9ff;
+  --yellow: #fff0a8;
+  --mint: #c8f0d8;
+  --blue: #c8e5ff;
   --ink: #51445b;
+  --paper: #fffaf2;
 }
+
+* { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
+  background: #fff9f3;
   color: var(--ink);
-  background-color: #fffaf1;
-  background-image: radial-gradient(#d7b9c8 0.8px, transparent 0.8px);
-  background-size: 14px 14px;
   font-family: 'Quicksand', sans-serif;
   overflow-x: hidden;
 }
 
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  opacity: .13;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+}
+
+a { color: inherit; text-decoration: none; }
+
 button { font: inherit; cursor: pointer; }
 
-.nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 18px 6%;
-  background: #fffaf1ee;
+nav {
   position: sticky;
   top: 0;
   z-index: 20;
-  border-bottom: 2px dashed #e7b9d0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 6%;
+  background: #fffaf2eF;
+  border-bottom: 2px dashed #e7cbd7;
+  backdrop-filter: blur(12px);
 }
 
 .logo {
-  font-family: Kalam, cursive;
-  font-size: 23px;
-  font-weight: bold;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 22px;
+  font-weight: 600;
 }
 
-.nav a {
-  text-decoration: none;
-  color: var(--ink);
+.navlinks {
+  display: flex;
+  gap: 22px;
   font-size: 12px;
-  font-weight: bold;
-  margin-left: 13px;
+  font-weight: 700;
 }
+
+.navlinks a:hover { color: #dc83a5; }
 
 .hero {
-  min-height: 650px;
-  padding: 70px 20px;
+  min-height: 680px;
+  padding: 85px 7% 100px;
   position: relative;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
+  background:
+    radial-gradient(ellipse at 15% 20%, #ffe1ed 0 15%, transparent 38%),
+    radial-gradient(ellipse at 85% 25%, #e2d7ff 0 15%, transparent 40%),
+    radial-gradient(ellipse at 50% 95%, #fff0b8 0 18%, transparent 42%),
+    #fffaf2;
+  overflow: hidden;
 }
 
-.hero-card {
-  max-width: 720px;
-  padding: 55px 30px;
+.eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
   background: white;
-  border: 2px solid var(--ink);
-  box-shadow: 12px 12px 0 var(--pink);
-  transform: rotate(-2deg);
-  position: relative;
-  z-index: 2;
+  padding: 10px 17px;
+  border: 1px solid #e9d6df;
+  border-radius: 30px;
+  transform: rotate(-3deg);
 }
 
 .hero h1 {
-  font-family: 'DM Serif Display', serif;
-  font-size: clamp(50px, 10vw, 100px);
-  line-height: .95;
-  margin: 20px 0;
+  max-width: 900px;
+  margin: 25px auto 15px;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(55px, 10vw, 115px);
+  line-height: .98;
+  font-weight: 500;
+  letter-spacing: -5px;
+}
+
+.hero h1 span {
+  color: #e68eae;
+  font-style: italic;
 }
 
 .hero p {
-  font-family: Kalam, cursive;
-  font-size: 21px;
+  max-width: 470px;
+  line-height: 1.9;
+  font-size: 14px;
 }
 
-.tag {
-  display: inline-block;
+.hero-button {
+  margin-top: 25px;
+  padding: 14px 27px;
+  border: 2px solid var(--ink);
+  border-radius: 30px;
   background: var(--yellow);
-  padding: 8px 15px;
-  border-radius: 5px;
-  transform: rotate(3deg);
-  font-family: Kalam, cursive;
+  font-weight: 700;
+  box-shadow: 5px 5px 0 var(--ink);
+  transition: .2s;
 }
 
-.sticker {
+.hero-button:hover {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.floating {
   position: absolute;
-  font-size: clamp(35px, 6vw, 70px);
-  z-index: 3;
+  font-size: clamp(30px, 5vw, 65px);
   animation: float 4s ease-in-out infinite;
 }
 
-.s1 { top: 12%; left: 12%; }
-.s2 { top: 20%; right: 12%; animation-delay: 1s; }
-.s3 { bottom: 15%; left: 15%; animation-delay: 2s; }
-.s4 { bottom: 13%; right: 13%; animation-delay: .5s; }
+.f1 { top: 13%; left: 10%; transform: rotate(-15deg); }
+.f2 { top: 20%; right: 12%; animation-delay: 1s; }
+.f3 { bottom: 15%; left: 14%; animation-delay: 2s; }
+.f4 { bottom: 18%; right: 12%; animation-delay: .5s; }
 
 @keyframes float {
-  50% { transform: translateY(-13px) rotate(12deg); }
-}
-
-.section {
-  max-width: 1100px;
-  margin: auto;
-  padding: 75px 25px;
-}
-
-.heading {
-  font-family: 'DM Serif Display', serif;
-  font-size: clamp(35px, 7vw, 55px);
-  text-align: center;
-  margin-bottom: 10px;
-}
-
-.description {
-  font-family: Kalam, cursive;
-  text-align: center;
-  font-size: 19px;
-  margin-bottom: 45px;
-}
-
-.memory-wall {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 25px;
-  align-items: center;
-}
-
-.polaroid {
-  background: white;
-  padding: 12px 12px 30px;
-  border: 1px solid #eee;
-  box-shadow: 4px 7px 15px #55445b22;
-  transition: .3s;
-  position: relative;
-}
-
-.polaroid:nth-child(1) {
-  grid-column: 1 / 6;
-  transform: rotate(-5deg);
-}
-.polaroid:nth-child(2) {
-  grid-column: 7 / 13;
-  transform: rotate(4deg);
-  margin-top: 45px;
-}
-.polaroid:nth-child(3) {
-  grid-column: 2 / 7;
-  transform: rotate(3deg);
-}
-.polaroid:nth-child(4) {
-  grid-column: 8 / 13;
-  transform: rotate(-4deg);
-  margin-top: 35px;
-}
-.polaroid:nth-child(5) {
-  grid-column: 1 / 6;
-  transform: rotate(-3deg);
-}
-.polaroid:nth-child(6) {
-  grid-column: 7 / 13;
-  transform: rotate(5deg);
-}
-
-.polaroid:hover {
-  transform: rotate(0deg) scale(1.06);
-  z-index: 5;
-}
-
-.polaroid img {
-  display: block;
-  width: 100%;
-  height: 230px;
-  object-fit: cover;
-  background: var(--purple);
-}
-
-.polaroid p {
-  font-family: Kalam, cursive;
-  text-align: center;
-  font-size: 18px;
-  margin: 12px 0 0;
+  0%,100% { translate: 0 0; }
+  50% { translate: 0 -13px; }
 }
 
 .tape {
   position: absolute;
-  width: 75px;
-  height: 20px;
-  background: #e9c9f2bb;
-  top: -9px;
-  left: 40%;
-  transform: rotate(-7deg);
+  width: 90px;
+  height: 25px;
+  background: #f5d3a8aa;
+  transform: rotate(-12deg);
+  top: -10px;
+  left: 35%;
+}
+
+.section {
+  padding: 95px 7%;
+  position: relative;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.section-heading small {
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 3px;
+  font-size: 10px;
+  color: #bd809b;
+}
+
+.section-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 6vw, 65px);
+  font-weight: 500;
+  margin: 12px 0;
+}
+
+.section-heading p {
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.intro {
+  background: var(--pink2);
+  transform: rotate(-1deg);
+  margin: 20px -15px;
+  padding: 70px 7%;
+  border-top: 2px dashed #e4a9bf;
+  border-bottom: 2px dashed #e4a9bf;
+}
+
+.intro-inner {
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+}
+
+.intro h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(35px, 6vw, 60px);
+  font-weight: 500;
+  font-style: italic;
+}
+
+.intro p {
+  font-size: 15px;
+  line-height: 2;
+}
+
+.photo-section {
+  background: #fffaf2;
+}
+
+.photo-grid {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 35px;
+}
+
+.polaroid {
+  background: white;
+  padding: 12px 12px 22px;
+  box-shadow: 2px 7px 18px #8d71821c;
+  border: 1px solid #eee3e8;
+  position: relative;
+  transition: .3s;
+}
+
+.polaroid:nth-child(odd) { transform: rotate(-3deg); }
+.polaroid:nth-child(even) { transform: rotate(3deg); }
+.polaroid:hover {
+  transform: rotate(0) translateY(-10px) scale(1.03);
+  z-index: 2;
+}
+
+.photo {
+  height: 220px;
+  background: linear-gradient(135deg, #ffdce8, #dcd3ff, #d0f1e0);
+  position: relative;
+  overflow: hidden;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+}
+
+.photo-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 32px;
+}
+
+.photo-placeholder span {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.caption {
+  font-family: 'Playfair Display', serif;
+  text-align: center;
+  margin-top: 17px;
+  font-size: 19px;
+  font-style: italic;
+}
+
+.sticker {
+  position: absolute;
+  right: -13px;
+  top: -20px;
+  font-size: 35px;
+  z-index: 2;
 }
 
 .archive {
-  background: var(--blue);
-  border: 2px solid var(--ink);
-  padding: 35px;
-  box-shadow: 10px 10px 0 var(--purple);
-  transform: rotate(1deg);
+  background: var(--purple);
 }
 
 .archive-grid {
+  max-width: 1050px;
+  margin: auto;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
 }
 
-.archive-card {
-  padding: 22px;
-  min-height: 160px;
-  background: white;
-  font-family: Kalam, cursive;
-  font-size: 19px;
-  transform: rotate(-2deg);
+.memory-card {
+  min-height: 230px;
+  padding: 25px;
+  background: #fffaf4;
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  transform: rotate(-1deg);
+  transition: .25s;
 }
 
-.archive-card:nth-child(even) {
+.memory-card:nth-child(2) {
   background: var(--yellow);
   transform: rotate(2deg);
 }
 
-.archive-card:nth-child(3n) {
-  background: var(--pink);
-}
-
-.envelope-area {
-  text-align: center;
-}
-
-.envelope {
-  max-width: 450px;
-  margin: auto;
-  background: var(--pink);
-  padding: 35px 25px;
-  border: 2px solid var(--ink);
-  box-shadow: 9px 9px 0 var(--yellow);
+.memory-card:nth-child(3) {
+  background: var(--mint);
   transform: rotate(-2deg);
 }
 
-.envelope-icon {
-  font-size: 85px;
-  margin: 10px;
+.memory-card:hover { transform: rotate(0) translateY(-7px); }
+
+.memory-card .number {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+}
+
+.memory-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 500;
+}
+
+.memory-card p {
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.letter-section {
+  background: #fff0b8;
+  text-align: center;
 }
 
 .letter {
-  display: none;
-  background: #fffef6;
-  padding: 30px;
-  margin-top: 30px;
-  text-align: left;
-  font-family: Kalam, cursive;
-  font-size: 19px;
-  line-height: 1.9;
-  box-shadow: 5px 5px 0 var(--purple);
+  max-width: 650px;
+  margin: auto;
+  background: #fffdf7;
+  border: 2px solid #e9cda2;
+  padding: 45px 35px;
+  box-shadow: 9px 10px 0 #d5ad80;
+  transform: rotate(-1deg);
+  position: relative;
 }
 
-button.open {
-  background: var(--ink);
-  color: white;
-  border: none;
-  padding: 13px 25px;
-  border-radius: 30px;
+.letter h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 37px;
+  font-weight: 500;
+}
+
+.letter p {
+  font-size: 14px;
+  line-height: 2;
+}
+
+.letter button {
+  background: var(--pink);
+  border: 2px solid var(--ink);
+  padding: 12px 22px;
+  border-radius: 25px;
+  font-weight: 700;
   margin-top: 15px;
 }
 
-.song-card {
-  max-width: 550px;
+.hidden-message {
+  display: none;
+  margin-top: 25px;
+  padding: 20px;
+  background: var(--pink2);
+  border-radius: 15px;
+  line-height: 2;
+}
+
+.hidden-message.show { display: block; }
+
+.song-section {
+  background: var(--mint);
+}
+
+.song-list {
+  max-width: 750px;
   margin: auto;
-  padding: 35px;
-  background: var(--green);
-  border: 2px solid var(--ink);
-  transform: rotate(2deg);
+  display: grid;
+  gap: 14px;
+}
+
+.song {
+  background: #fffdf8;
+  padding: 18px 23px;
+  border: 1px solid #c6dfce;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.song-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: var(--pink);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+}
+
+.song strong { font-size: 14px; }
+.song small { display: block; margin-top: 5px; font-size: 11px; }
+
+.final-page {
+  background:
+    radial-gradient(ellipse at 20% 20%, #ffdce8, transparent 40%),
+    radial-gradient(ellipse at 80% 80%, #d9d0ff, transparent 40%),
+    #fffaf2;
+  padding: 130px 7%;
   text-align: center;
-  box-shadow: 8px 8px 0 var(--pink);
+  overflow: hidden;
 }
 
-.song-card a {
-  color: var(--ink);
-  font-weight: bold;
+.final-page h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(55px, 10vw, 105px);
+  line-height: 1;
+  font-weight: 500;
+  margin: 20px 0;
 }
 
-.final {
-  background: var(--purple);
-  text-align: center;
-  padding: 90px 20px;
-  margin-top: 50px;
+.final-page h2 span {
+  color: #dc87a8;
+  font-style: italic;
 }
 
-.final h2 {
-  font-family: 'DM Serif Display', serif;
-  font-size: clamp(40px, 9vw, 75px);
+.final-page p {
+  max-width: 480px;
+  margin: auto;
+  line-height: 2;
+  font-size: 14px;
 }
 
 footer {
-  padding: 30px;
+  padding: 25px;
   text-align: center;
-  font-family: Kalam, cursive;
-  background: var(--pink);
+  background: #f8dce7;
+  font-size: 11px;
+  letter-spacing: 1px;
 }
 
-@media(max-width: 600px) {
-  .nav { padding: 14px; }
-  .nav a { margin-left: 6px; font-size: 10px; }
-  .hero { min-height: 570px; }
-  .hero-card { padding: 40px 18px; }
-  .memory-wall { display: flex; flex-direction: column; }
-  .polaroid { width: 85%; }
-  .polaroid img { height: 210px; }
-  .archive { padding: 20px; }
-  .section { padding: 55px 20px; }
+footer span { color: #c56c90; }
+
+@media (max-width: 750px) {
+  .navlinks { gap: 10px; font-size: 10px; }
+  .logo { font-size: 18px; }
+  .hero { min-height: 580px; }
+  .hero h1 { letter-spacing: -2px; }
+  .photo-grid { grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .photo { height: 180px; }
+  .archive-grid { grid-template-columns: 1fr; }
+  .section { padding: 70px 6%; }
+}
+
+@media (max-width: 450px) {
+  nav { padding: 13px 4%; }
+  .navlinks { gap: 8px; font-size: 9px; }
+  .photo-grid { grid-template-columns: 1fr; max-width: 300px; }
+  .photo { height: 250px; }
+  .letter { padding: 35px 20px; }
 }
 </style>
 </head>
 
 <body>
 
-<nav class="nav">
-  <div class="logo">dear you ♡</div>
-  <div>
+<nav>
+  <a class="logo" href="#">our little universe ♡</a>
+  <div class="navlinks">
     <a href="#photos">PHOTOS</a>
     <a href="#archive">MEMORIES</a>
     <a href="#letter">LETTER</a>
+    <a href="#songs">SONGS</a>
   </div>
 </nav>
 
 <header class="hero">
-  <span class="sticker s1">🎀</span>
-  <span class="sticker s2">✿</span>
-  <span class="sticker s3">⭐</span>
-  <span class="sticker s4">💌</span>
+  <div class="floating f1">✿</div>
+  <div class="floating f2">♡</div>
+  <div class="floating f3">🧸</div>
+  <div class="floating f4">✧</div>
 
-  <div class="hero-card">
-    <span class="tag">a tiny internet gift</span>
-    <h1>HAPPY<br>NEW YEAR!</h1>
-    <p>to my favourite little human ♡</p>
-    <p>365 more days of being ridiculous together.</p>
-    <button class="open" onclick="document.getElementById('photos').scrollIntoView()">
-      enter my scrapbook ↓
-    </button>
-  </div>
+  <div class="eyebrow">A LITTLE SCRAPBOOK OF US · 2026</div>
+
+  <h1>Life is better<br>with <span>you.</span></h1>
+
+  <p>
+    A tiny corner of the internet dedicated to our friendship,
+    our silly moments, our memories and everything in between.
+  </p>
+
+  <a class="hero-button" href="#photos">OPEN OUR SCRAPBOOK ↓</a>
 </header>
 
-<section class="section" id="photos">
-  <h2 class="heading">THE PHOTO DUMP!</h2>
-  <p class="description">no context. just memories. ☆</p>
-
-  <div class="memory-wall">
-
-    <div class="polaroid">
-      <div class="tape"></div>
-      <img src="images/photo1.jpg" alt="Our memory one">
-      <p>literally us</p>
-    </div>
-
-    <div class="polaroid">
-      <div class="tape"></div>
-      <img src="images/photo2.jpg" alt="Our memory two">
-      <p>why did we do this</p>
-    </div>
-
-    <div class="polaroid">
-      <div class="tape"></div>
-      <img src="images/photo3.jpg" alt="Our memory three">
-      <p>core memory unlocked</p>
-    </div>
-
-    <div class="polaroid">
-      <div class="tape"></div>
-      <img src="images/photo4.jpg" alt="Our memory four">
-      <p>never beating the allegations</p>
-    </div>
-
-    <div class="polaroid">
-      <div class="tape"></div>
-      <img src="images/photo5.jpg" alt="Our memory five">
-      <p>my favourite chaos</p>
-    </div>
-
-    <div class="polaroid">
-      <div class="tape"></div>
-      <img src="images/photo6.jpg" alt="Our memory six">
-      <p>one for the memories ♡</p>
-    </div>
-
-  </div>
-</section>
-
-<section class="section" id="archive">
-  <h2 class="heading">THE FRIENDSHIP ARCHIVE</h2>
-  <p class="description">important historical documents (not really)</p>
-
-  <div class="archive">
-    <div class="archive-grid">
-      <div class="archive-card">
-        <h3>01. our humour</h3>
-        <p>questionable. concerning. iconic.</p>
-      </div>
-      <div class="archive-card">
-        <h3>02. best moments</h3>
-        <p>the ones that still make me laugh.</p>
-      </div>
-      <div class="archive-card">
-        <h3>03. random facts</h3>
-        <p>we could talk about absolutely nothing for hours.</p>
-      </div>
-      <div class="archive-card">
-        <h3>04. future plans</h3>
-        <p>more adventures, more pictures, more chaos.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section envelope-area" id="letter">
-  <h2 class="heading">A LETTER FOR YOU</h2>
-  <p class="description">something hidden inside this little corner...</p>
-
-  <div class="envelope">
-    <div class="envelope-icon">💌</div>
-    <h3>you have a letter!</h3>
-    <p>open when you're ready ♡</p>
-    <button class="open" onclick="openLetter()">OPEN LETTER</button>
-  </div>
-
-  <div class="letter" id="letterContent">
-    <h2>Dear you, ♡</h2>
-    <p>HAPPY NEW YEAR!!</p>
+<section class="intro">
+  <div class="intro-inner">
+    <div style="font-size:35px">୨୧</div>
+    <h2>Dear favourite human,</h2>
     <p>
-      I made this little corner of the internet just for you.
-      I wanted to collect some memories and put together
-      something that reminds me of all the fun moments.
+      If our friendship were a scrapbook, it would be filled with
+      blurry pictures, random conversations, inside jokes,
+      unforgettable memories and a million little reasons to smile.
+      Here's a little collection of our universe.
     </p>
-    <p>
-      Thank you for being around, for the laughs, the random
-      conversations and all the little things that made
-      this year special.
-    </p>
-    <p>
-      I hope the next year is full of happiness, new
-      experiences and everything you've been wishing for.
-    </p>
-    <p>Here's to another year of chaos together!</p>
-    <p>With love, ♡<br>Your favourite person</p>
+    <div style="font-size:25px">♡ ✿ ♡</div>
   </div>
 </section>
 
-<section class="section">
-  <h2 class="heading">OUR LITTLE SOUNDTRACK ♪</h2>
-  <p class="description">a song for our memories</p>
+<section class="section photo-section" id="photos">
+  <div class="section-heading">
+    <small>01 — THE PHOTO DUMP</small>
+    <h2>Little moments, forever.</h2>
+    <p>Some memories deserve their own little frames.</p>
+  </div>
 
-  <div class="song-card">
-    <div style="font-size:55px">🎧</div>
-    <h3>OUR SONG OF THE YEAR</h3>
-    <p>Replace this with a song that reminds you of your friend.</p>
-    <a href="https://www.youtube.com/" target="_blank" rel="noopener">
-      listen here ↗
-    </a>
+  <div class="photo-grid">
+
+    <div class="polaroid">
+      <span class="sticker">🌷</span>
+      <div class="photo">
+        <div class="photo-placeholder">📷<span>OUR FIRST MEMORY</span></div>
+        <img src="images/photo1.jpg" alt="Friendship memory 1" onerror="this.style.display='none'">
+      </div>
+      <div class="caption">the beginning ♡</div>
+    </div>
+
+    <div class="polaroid">
+      <span class="sticker">⭐</span>
+      <div class="photo">
+        <div class="photo-placeholder">📸<span>A RANDOM DAY</span></div>
+        <img src="images/photo2.jpg" alt="Friendship memory 2" onerror="this.style.display='none'">
+      </div>
+      <div class="caption">just us being us</div>
+    </div>
+
+    <div class="polaroid">
+      <span class="sticker">🎀</span>
+      <div class="photo">
+        <div class="photo-placeholder">🧸<span>FAVOURITE MOMENT</span></div>
+        <img src="images/photo3.jpg" alt="Friendship memory 3" onerror="this.style.display='none'">
+      </div>
+      <div class="caption">one for the books</div>
+    </div>
+
+    <div class="polaroid">
+      <span class="sticker">🦋</span>
+      <div class="photo">
+        <div class="photo-placeholder">☁️<span>HAPPY DAYS</span></div>
+        <img src="images/photo4.jpg" alt="Friendship memory 4" onerror="this.style.display='none'">
+      </div>
+      <div class="caption">sunshine memories</div>
+    </div>
+
+    <div class="polaroid">
+      <span class="sticker">💌</span>
+      <div class="photo">
+        <div class="photo-placeholder">🌸<span>ANOTHER MEMORY</span></div>
+        <img src="images/photo5.jpg" alt="Friendship memory 5" onerror="this.style.display='none'">
+      </div>
+      <div class="caption">wish we could rewind</div>
+    </div>
+
+    <div class="polaroid">
+      <span class="sticker">🍓</span>
+      <div class="photo">
+        <div class="photo-placeholder">💗<span>TO BE CONTINUED</span></div>
+        <img src="images/photo6.jpg" alt="Friendship memory 6" onerror="this.style.display='none'">
+      </div>
+      <div class="caption">more memories to come</div>
+    </div>
+
   </div>
 </section>
 
-<section class="final">
-  <div style="font-size:50px">🎉 🎀 ✨</div>
-  <h2>SEE YOU IN 2027!</h2>
-  <p style="font-family:Kalam;font-size:22px">
-    thank you for being part of my little universe ♡
+<section class="section archive" id="archive">
+  <div class="section-heading">
+    <small>02 — THE FRIENDSHIP ARCHIVE</small>
+    <h2>Things we'll never forget.</h2>
+    <p>A collection of the little things that make us, us.</p>
+  </div>
+
+  <div class="archive-grid">
+
+    <article class="memory-card">
+      <div class="number">MEMORY NO. 001 ✧</div>
+      <h3>The inside jokes</h3>
+      <p>Things that absolutely nobody else would understand. And that's the best part.</p>
+      <div style="font-size:25px">😭 ♡</div>
+    </article>
+
+    <article class="memory-card">
+      <div class="number">MEMORY NO. 002 ✧</div>
+      <h3>The conversations</h3>
+      <p>From serious talks to the most random topics at the most random times.</p>
+      <div style="font-size:25px">💬 ✿</div>
+    </article>
+
+    <article class="memory-card">
+      <div class="number">MEMORY NO. 003 ✧</div>
+      <h3>The little adventures</h3>
+      <p>Every ordinary day somehow becomes a memory worth keeping.</p>
+      <div style="font-size:25px">🦋 ☁️</div>
+    </article>
+
+  </div>
+</section>
+
+<section class="section letter-section" id="letter">
+  <div class="section-heading">
+    <small>03 — SOMETHING FROM THE HEART</small>
+    <h2>A letter for you.</h2>
+  </div>
+
+  <div class="letter">
+    <div style="font-size:35px">💌</div>
+    <h2>To my favourite person,</h2>
+    <p>
+      Some people make life a little brighter just by being in it.
+      Thank you for all the laughs, the memories, the random moments
+      and for being part of my story.
+    </p>
+
+    <button onclick="openLetter()">OPEN YOUR LITTLE SURPRISE ♡</button>
+
+    <div class="hidden-message" id="secret">
+      <h3 style="font-family:'Playfair Display',serif">One more thing...</h3>
+      I hope we keep making memories, laughing at silly things
+      and cheering each other on. No matter how much time passes,
+      I'll always be grateful for this friendship. ♡
+      <div style="font-size:25px;margin-top:12px">୨୧ 🌷 ୨୧</div>
+    </div>
+  </div>
+</section>
+
+<section class="section song-section" id="songs">
+  <div class="section-heading">
+    <small>04 — OUR LITTLE SOUNDTRACK</small>
+    <h2>Songs that remind me of us.</h2>
+    <p>Our imaginary friendship playlist. Add your own favourites!</p>
+  </div>
+
+  <div class="song-list">
+    <div class="song">
+      <div class="song-icon">🎧</div>
+      <div><strong>Song number one</strong><small>Our favourite song ♡</small></div>
+    </div>
+
+    <div class="song">
+      <div class="song-icon">🎀</div>
+      <div><strong>Song number two</strong><small>The happy memories song</small></div>
+    </div>
+
+    <div class="song">
+      <div class="song-icon">☁️</div>
+      <div><strong>Song number three</strong><small>A little bit of nostalgia</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="final-page">
+  <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px">
+    05 — END OF THIS CHAPTER
+  </div>
+
+  <h2>To more<br><span>memories.</span></h2>
+
+  <p>
+    This isn't really the end of our scrapbook.
+    It's just another page waiting to be filled.
+    Here's to all the little adventures still waiting for us.
   </p>
-  <p>made with love, memories and a little chaos.</p>
+
+  <div style="font-size:45px;margin-top:35px">♡ ✿ 🧸 ✧</div>
+
+  <a class="hero-button" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
+    BACK TO THE BEGINNING ↑
+  </a>
 </section>
 
 <footer>
-  this little corner of the internet belongs to our memories ♡
-  <p>✿ ⋆｡°✩ ⋆｡°✩ ✿</p>
+  MADE WITH <span>♡</span> AND A LITTLE BIT OF MAGIC · 2026
 </footer>
 
 <script>
 function openLetter() {
-  const letter = document.getElementById("letterContent");
-
-  if (letter.style.display === "block") {
-    letter.style.display = "none";
-  } else {
-    letter.style.display = "block";
-    letter.scrollIntoView({
-      behavior: "smooth",
-      block: "center"
-    });
-  }
+  const message = document.getElementById('secret');
+  message.classList.toggle('show');
 }
 </script>
 
