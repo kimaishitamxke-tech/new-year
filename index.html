@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>our little universe ♡</title>
-
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
@@ -20,8 +19,13 @@
   --paper:#fffaf2;
 }
 
-* {box-sizing:border-box}
-html {scroll-behavior:smooth;scroll-padding-top:80px}
+* { box-sizing:border-box; }
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:80px;
+}
+
 body {
   margin:0;
   background:#fff9f3;
@@ -29,6 +33,7 @@ body {
   font-family:'Quicksand',sans-serif;
   overflow-x:hidden;
 }
+
 body::before {
   content:"";
   position:fixed;
@@ -38,12 +43,18 @@ body::before {
   opacity:.10;
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
 }
-a {color:inherit;text-decoration:none}
-button {font:inherit;cursor:pointer}
 
-/* =================================
-   OPENING ENVELOPE SCREEN
-================================= */
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+button {
+  font:inherit;
+  cursor:pointer;
+}
+
+/* ENVELOPE OPENING SCREEN */
 
 #envelopeIntro {
   position:fixed;
@@ -60,7 +71,7 @@ button {font:inherit;cursor:pointer}
     radial-gradient(circle at 15% 20%,#ffe1ec,transparent 35%),
     radial-gradient(circle at 85% 75%,#d9d0ff,transparent 35%),
     #fffaf2;
-  transition:opacity .9s ease, visibility .9s ease;
+  transition:opacity .9s ease,visibility .9s ease;
 }
 
 #envelopeIntro.hide {
@@ -99,7 +110,6 @@ button {font:inherit;cursor:pointer}
   border:2px solid #51445b;
   border-radius:5px;
   box-shadow:8px 10px 0 #d9a9bc;
-  overflow:visible;
 }
 
 .envelope-back {
@@ -158,7 +168,6 @@ button {font:inherit;cursor:pointer}
   clip-path:polygon(0 0,100% 0,50% 60%);
   transform-origin:top center;
   transition:transform .8s ease;
-  backface-visibility:visible;
 }
 
 .envelope-seal {
@@ -241,12 +250,19 @@ button {font:inherit;cursor:pointer}
   font-size:35px;
   animation:float 4s ease-in-out infinite;
 }
-.intro-decoration.one {top:12%;left:10%}
-.intro-decoration.two {top:20%;right:10%}
-.intro-decoration.three {bottom:15%;left:12%}
-.intro-decoration.four {bottom:18%;right:12%;animation-delay:1s}
+
+.intro-decoration.one {top:12%;left:10%;}
+.intro-decoration.two {top:20%;right:10%;}
+.intro-decoration.three {bottom:15%;left:12%;}
+.intro-decoration.four {bottom:18%;right:12%;animation-delay:1s;}
+
+@keyframes float {
+  0%,100% {translate:0 0;}
+  50% {translate:0 -13px;}
+}
 
 /* NAVIGATION */
+
 nav {
   position:sticky;
   top:0;
@@ -260,12 +276,14 @@ nav {
   border-bottom:2px dashed #e7cbd7;
   backdrop-filter:blur(12px);
 }
+
 .logo {
   font-family:'Playfair Display',serif;
   font-style:italic;
   font-size:21px;
   font-weight:600;
 }
+
 .navlinks {
   display:flex;
   flex-wrap:wrap;
@@ -273,9 +291,11 @@ nav {
   font-size:10px;
   font-weight:700;
 }
-.navlinks a:hover {color:#dc83a5}
+
+.navlinks a:hover {color:#dc83a5;}
 
 /* HERO */
+
 .hero {
   min-height:680px;
   padding:85px 7% 100px;
@@ -292,6 +312,7 @@ nav {
     #fffaf2;
   overflow:hidden;
 }
+
 .eyebrow {
   font-family:'DM Mono',monospace;
   font-size:11px;
@@ -302,6 +323,7 @@ nav {
   border-radius:30px;
   transform:rotate(-3deg);
 }
+
 .hero h1 {
   max-width:900px;
   margin:25px auto 15px;
@@ -311,8 +333,18 @@ nav {
   font-weight:500;
   letter-spacing:-5px;
 }
-.hero h1 span,.final-page h2 span {color:#e68eae;font-style:italic}
-.hero p {max-width:470px;line-height:1.9;font-size:14px}
+
+.hero h1 span,.final-page h2 span {
+  color:#e68eae;
+  font-style:italic;
+}
+
+.hero p {
+  max-width:470px;
+  line-height:1.9;
+  font-size:14px;
+}
+
 .hero-button {
   display:inline-block;
   margin-top:25px;
@@ -324,42 +356,56 @@ nav {
   box-shadow:5px 5px 0 var(--ink);
   transition:.2s;
 }
+
 .hero-button:hover {
   transform:translate(3px,3px);
   box-shadow:2px 2px 0 var(--ink);
 }
+
 .floating {
   position:absolute;
   font-size:clamp(30px,5vw,65px);
   animation:float 4s ease-in-out infinite;
 }
-.f1 {top:13%;left:10%}
-.f2 {top:20%;right:12%;animation-delay:1s}
-.f3 {bottom:15%;left:14%;animation-delay:2s}
-.f4 {bottom:18%;right:12%;animation-delay:.5s}
-@keyframes float {
-  0%,100% {translate:0 0}
-  50% {translate:0 -13px}
-}
+
+.f1 {top:13%;left:10%;}
+.f2 {top:20%;right:12%;animation-delay:1s;}
+.f3 {bottom:15%;left:14%;animation-delay:2s;}
+.f4 {bottom:18%;right:12%;animation-delay:.5s;}
 
 /* GENERAL SECTIONS */
-.section {padding:95px 7%;position:relative}
-.section-heading {text-align:center;margin-bottom:50px}
+
+.section {
+  padding:95px 7%;
+  position:relative;
+}
+
+.section-heading {
+  text-align:center;
+  margin-bottom:50px;
+}
+
 .section-heading small {
   font-family:'DM Mono',monospace;
   letter-spacing:3px;
   font-size:10px;
   color:#bd809b;
 }
+
 .section-heading h2 {
   font-family:'Playfair Display',serif;
   font-size:clamp(38px,6vw,65px);
   font-weight:500;
   margin:12px 0;
 }
-.section-heading p {font-size:13px;line-height:1.8}
+
+.section-heading p {
+  font-size:13px;
+  line-height:1.8;
+}
 
 /* INTRO */
+
 .intro {
   background:var(--pink2);
   transform:rotate(-1deg);
@@ -368,17 +414,29 @@ nav {
   border-top:2px dashed #e4a9bf;
   border-bottom:2px dashed #e4a9bf;
 }
-.intro-inner {max-width:850px;margin:auto;text-align:center}
+
+.intro-inner {
+  max-width:850px;
+  margin:auto;
+  text-align:center;
+}
+
 .intro h2 {
   font-family:'Playfair Display',serif;
   font-size:clamp(35px,6vw,60px);
   font-weight:500;
   font-style:italic;
 }
-.intro p {font-size:15px;line-height:2}
+
+.intro p {
+  font-size:15px;
+  line-height:2;
+}
 
 /* PHOTOS */
-.photo-section {background:#fffaf2}
+
+.photo-section {background:#fffaf2;}
+
 .photo-grid {
   max-width:1100px;
   margin:auto;
@@ -386,6 +444,7 @@ nav {
   grid-template-columns:repeat(3,1fr);
   gap:35px;
 }
+
 .polaroid {
   background:white;
   padding:12px 12px 22px;
@@ -394,15 +453,22 @@ nav {
   position:relative;
   transition:.3s;
 }
-.polaroid:nth-child(odd) {transform:rotate(-3deg)}
-.polaroid:nth-child(even) {transform:rotate(3deg)}
-.polaroid:hover {transform:rotate(0) translateY(-10px) scale(1.03);z-index:2}
+
+.polaroid:nth-child(odd) {transform:rotate(-3deg);}
+.polaroid:nth-child(even) {transform:rotate(3deg);}
+
+.polaroid:hover {
+  transform:rotate(0) translateY(-10px) scale(1.03);
+  z-index:2;
+}
+
 .photo {
   height:220px;
   background:linear-gradient(135deg,#ffdce8,#dcd3ff,#d0f1e0);
   position:relative;
   overflow:hidden;
 }
+
 .photo img {
   width:100%;
   height:100%;
@@ -410,6 +476,7 @@ nav {
   position:absolute;
   inset:0;
 }
+
 .photo-placeholder {
   position:absolute;
   inset:0;
@@ -420,7 +487,12 @@ nav {
   gap:8px;
   font-size:32px;
 }
-.photo-placeholder span {font-size:11px;font-weight:700}
+
+.photo-placeholder span {
+  font-size:11px;
+  font-weight:700;
+}
+
 .caption {
   font-family:'Playfair Display',serif;
   text-align:center;
@@ -428,10 +500,19 @@ nav {
   font-size:19px;
   font-style:italic;
 }
-.sticker {position:absolute;right:-13px;top:-20px;font-size:35px;z-index:2}
+
+.sticker {
+  position:absolute;
+  right:-13px;
+  top:-20px;
+  font-size:35px;
+  z-index:2;
+}
 
 /* MEMORY ARCHIVE */
-.archive {background:var(--purple)}
+
+.archive {background:var(--purple);}
+
 .archive-grid {
   max-width:1050px;
   margin:auto;
@@ -439,6 +520,7 @@ nav {
   grid-template-columns:repeat(3,1fr);
   gap:20px;
 }
+
 .memory-card {
   min-height:230px;
   padding:25px;
@@ -448,19 +530,35 @@ nav {
   transform:rotate(-1deg);
   transition:.25s;
 }
-.memory-card:nth-child(2) {background:var(--yellow);transform:rotate(2deg)}
-.memory-card:nth-child(3) {background:var(--mint);transform:rotate(-2deg)}
-.memory-card:hover {transform:rotate(0) translateY(-7px)}
-.number {font-family:'DM Mono',monospace;font-size:11px}
+
+.memory-card:nth-child(2) {background:var(--yellow);transform:rotate(2deg);}
+.memory-card:nth-child(3) {background:var(--mint);transform:rotate(-2deg);}
+
+.memory-card:hover {transform:rotate(0) translateY(-7px);}
+
+.number {
+  font-family:'DM Mono',monospace;
+  font-size:11px;
+}
+
 .memory-card h3 {
   font-family:'Playfair Display',serif;
   font-size:28px;
   font-weight:500;
 }
-.memory-card p {font-size:13px;line-height:1.8}
+
+.memory-card p {
+  font-size:13px;
+  line-height:1.8;
+}
 
 /* ORIGINAL LETTER */
-.letter-section {background:#fff0b8;text-align:center}
+
+.letter-section {
+  background:#fff0b8;
+  text-align:center;
+}
+
 .letter {
   max-width:650px;
   margin:auto;
@@ -471,8 +569,18 @@ nav {
   transform:rotate(-1deg);
   position:relative;
 }
-.letter h2 {font-family:'Playfair Display',serif;font-size:37px;font-weight:500}
-.letter p {font-size:14px;line-height:2}
+
+.letter h2 {
+  font-family:'Playfair Display',serif;
+  font-size:37px;
+  font-weight:500;
+}
+
+.letter p {
+  font-size:14px;
+  line-height:2;
+}
+
 .letter button,.open-card button,.envelope-card button {
   background:var(--pink);
   border:2px solid var(--ink);
@@ -481,6 +589,7 @@ nav {
   font-weight:700;
   margin-top:15px;
 }
+
 .hidden-message {
   display:none;
   margin-top:25px;
@@ -489,11 +598,20 @@ nav {
   border-radius:15px;
   line-height:2;
 }
-.hidden-message.show {display:block}
+
+.hidden-message.show {display:block;}
 
 /* SONGS */
-.song-section {background:var(--mint)}
-.song-list {max-width:750px;margin:auto;display:grid;gap:14px}
+
+.song-section {background:var(--mint);}
+
+.song-list {
+  max-width:750px;
+  margin:auto;
+  display:grid;
+  gap:14px;
+}
+
 .song {
   background:#fffdf8;
   padding:18px 23px;
@@ -503,6 +621,7 @@ nav {
   align-items:center;
   gap:17px;
 }
+
 .song-icon {
   width:45px;
   height:45px;
@@ -512,16 +631,19 @@ nav {
   place-items:center;
   font-size:20px;
 }
-.song strong {font-size:14px}
-.song small {display:block;margin-top:5px;font-size:11px}
+
+.song strong {font-size:14px;}
+.song small {display:block;margin-top:5px;font-size:11px;}
 
 /* SECRET LETTERS */
+
 .secret-section {
   background:
     radial-gradient(circle at 10% 20%,#ffe1ec,transparent 35%),
     radial-gradient(circle at 90% 80%,#d9eaff,transparent 35%),
     #fffaf2;
 }
+
 .envelope-grid {
   max-width:1000px;
   margin:auto;
@@ -529,6 +651,7 @@ nav {
   grid-template-columns:repeat(3,1fr);
   gap:25px;
 }
+
 .envelope-card {
   background:#fff;
   border:2px dashed #dba9c0;
@@ -539,15 +662,20 @@ nav {
   transform:rotate(-2deg);
   transition:.25s;
 }
-.envelope-card:nth-child(2) {background:#f0eaff;transform:rotate(2deg)}
-.envelope-card:nth-child(3) {background:#fff3bd;transform:rotate(-1deg)}
-.envelope-card:hover {transform:translateY(-8px) rotate(0)}
-.envelope-icon {font-size:55px;margin-bottom:12px}
+
+.envelope-card:nth-child(2) {background:#f0eaff;transform:rotate(2deg);}
+.envelope-card:nth-child(3) {background:#fff3bd;transform:rotate(-1deg);}
+
+.envelope-card:hover {transform:translateY(-8px) rotate(0);}
+
+.envelope-icon {font-size:55px;margin-bottom:12px;}
+
 .envelope-card h3 {
   font-family:'Playfair Display',serif;
   font-size:23px;
   font-weight:500;
 }
+
 .envelope-message {
   display:none;
   background:white;
@@ -557,10 +685,13 @@ nav {
   font-size:13px;
   line-height:1.9;
 }
-.envelope-message.show {display:block}
+
+.envelope-message.show {display:block;}
 
 /* TIMELINE */
-.timeline-section {background:#e5f4e9}
+
+.timeline-section {background:#e5f4e9;}
+
 .timeline {
   max-width:750px;
   margin:auto;
@@ -568,6 +699,7 @@ nav {
   padding-left:35px;
   border-left:3px dashed #a5cbb2;
 }
+
 .timeline-item {
   background:#fffdf7;
   padding:25px;
@@ -577,6 +709,7 @@ nav {
   box-shadow:6px 6px 0 #b8d9c1;
   position:relative;
 }
+
 .timeline-item::before {
   content:"♡";
   position:absolute;
@@ -590,22 +723,33 @@ nav {
   display:grid;
   place-items:center;
 }
+
 .timeline-date {
   font-family:'DM Mono',monospace;
   font-size:10px;
   color:#b16e8c;
   letter-spacing:2px;
 }
+
 .timeline-item h3 {
   font-family:'Playfair Display',serif;
   font-size:26px;
   font-weight:500;
   margin:10px 0;
 }
-.timeline-item p {font-size:13px;line-height:1.9}
 
-/* MYSTERY SURPRISE */
-.mystery-section {text-align:center;background:#f1eaff}
+.timeline-item p {
+  font-size:13px;
+  line-height:1.9;
+}
+
+/* SURPRISE */
+
+.mystery-section {
+  text-align:center;
+  background:#f1eaff;
+}
+
 .mystery-box {
   max-width:650px;
   margin:auto;
@@ -615,12 +759,15 @@ nav {
   box-shadow:9px 9px 0 #c8b9ed;
   transform:rotate(-1deg);
 }
-.gift {font-size:75px}
+
+.gift {font-size:75px;}
+
 .mystery-box h3 {
   font-family:'Playfair Display',serif;
   font-size:30px;
   font-weight:500;
 }
+
 .surprise-button {
   border:2px solid var(--ink);
   background:var(--yellow);
@@ -630,6 +777,7 @@ nav {
   margin-top:12px;
   box-shadow:4px 4px 0 var(--ink);
 }
+
 .surprise-result {
   display:none;
   margin-top:25px;
@@ -640,14 +788,21 @@ nav {
   font-size:21px;
   line-height:1.7;
 }
-.surprise-result.show {display:block;animation:popIn .35s ease}
+
+.surprise-result.show {
+  display:block;
+  animation:popIn .35s ease;
+}
+
 @keyframes popIn {
-  from {opacity:0;transform:scale(.8)}
-  to {opacity:1;transform:scale(1)}
+  from {opacity:0;transform:scale(.8);}
+  to {opacity:1;transform:scale(1);}
 }
 
 /* MAGAZINE */
-.magazine-section {background:#fff0b8}
+
+.magazine-section {background:#fff0b8;}
+
 .magazine-cover {
   max-width:750px;
   margin:auto;
@@ -658,40 +813,52 @@ nav {
   transform:rotate(1deg);
   text-align:center;
 }
+
 .magazine-top {
   font-family:'DM Mono',monospace;
   font-size:11px;
   letter-spacing:3px;
 }
+
 .magazine-cover h2 {
   font-family:'Playfair Display',serif;
   font-size:clamp(42px,8vw,75px);
   line-height:1;
   margin:20px 0;
 }
+
 .award-grid {
   display:grid;
   grid-template-columns:repeat(2,1fr);
   gap:15px;
   margin-top:25px;
 }
+
 .award {
   background:#fffaf2;
   border:2px dashed #d8a9bc;
   padding:20px 10px;
   border-radius:10px;
 }
-.award span {font-size:30px}
+
+.award span {font-size:30px;}
+
 .award h3 {
   font-family:'Playfair Display',serif;
   font-size:19px;
   font-weight:500;
   margin:8px 0;
 }
-.award p {font-size:11px;line-height:1.7}
+
+.award p {
+  font-size:11px;
+  line-height:1.7;
+}
 
 /* OPEN WHEN */
-.open-section {background:#dcecff}
+
+.open-section {background:#dcecff;}
+
 .open-grid {
   max-width:950px;
   margin:auto;
@@ -699,6 +866,7 @@ nav {
   grid-template-columns:repeat(3,1fr);
   gap:20px;
 }
+
 .open-card {
   background:#fffdf7;
   padding:25px 18px;
@@ -707,14 +875,21 @@ nav {
   box-shadow:5px 5px 0 #9dbbdc;
   border-radius:10px;
 }
-.open-card:nth-child(2) {background:#f4eaff}
-.open-card:nth-child(3) {background:#e2f5e8}
+
+.open-card:nth-child(2) {background:#f4eaff;}
+.open-card:nth-child(3) {background:#e2f5e8;}
+
 .open-card h3 {
   font-family:'Playfair Display',serif;
   font-size:23px;
   font-weight:500;
 }
-.open-card p {font-size:13px;line-height:1.8}
+
+.open-card p {
+  font-size:13px;
+  line-height:1.8;
+}
+
 .open-note {
   display:none;
   margin-top:15px;
@@ -724,9 +899,11 @@ nav {
   font-size:13px;
   line-height:1.8;
 }
-.open-note.show {display:block}
+
+.open-note.show {display:block;}
 
 /* FINAL PAGE */
+
 .final-page {
   background:
     radial-gradient(ellipse at 20% 20%,#ffdce8,transparent 40%),
@@ -736,6 +913,7 @@ nav {
   text-align:center;
   overflow:hidden;
 }
+
 .final-page h2 {
   font-family:'Playfair Display',serif;
   font-size:clamp(55px,10vw,105px);
@@ -743,12 +921,14 @@ nav {
   font-weight:500;
   margin:20px 0;
 }
+
 .final-page p {
   max-width:480px;
   margin:auto;
   line-height:2;
   font-size:14px;
 }
+
 footer {
   padding:25px;
   text-align:center;
@@ -756,29 +936,66 @@ footer {
   font-size:11px;
   letter-spacing:1px;
 }
-footer span {color:#c56c90}
+
+footer span {color:#c56c90;}
 
 /* MOBILE */
+
 @media(max-width:750px) {
-  nav {align-items:flex-start;flex-direction:column}
-  .navlinks {gap:12px;font-size:10px}
-  .hero {min-height:580px}
-  .hero h1 {letter-spacing:-2px}
-  .photo-grid {grid-template-columns:repeat(2,1fr);gap:22px}
-  .photo {height:180px}
-  .archive-grid {grid-template-columns:1fr}
-  .envelope-grid,.open-grid {grid-template-columns:1fr;max-width:350px}
-  .section {padding:70px 6%}
+  nav {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .navlinks {
+    gap:12px;
+    font-size:10px;
+  }
+
+  .hero {min-height:580px;}
+
+  .hero h1 {letter-spacing:-2px;}
+
+  .photo-grid {
+    grid-template-columns:repeat(2,1fr);
+    gap:22px;
+  }
+
+  .photo {height:180px;}
+
+  .archive-grid {grid-template-columns:1fr;}
+
+  .envelope-grid,.open-grid {
+    grid-template-columns:1fr;
+    max-width:350px;
+  }
+
+  .section {padding:70px 6%;}
 }
 
 @media(max-width:450px) {
-  .photo-grid {grid-template-columns:1fr;max-width:300px}
-  .photo {height:250px}
-  .letter {padding:35px 20px}
-  .magazine-cover {padding:20px 12px}
+  .photo-grid {
+    grid-template-columns:1fr;
+    max-width:300px;
+  }
+
+  .photo {height:250px;}
+
+  .letter {padding:35px 20px;}
+
+  .magazine-cover {padding:20px 12px;}
+
   .envelope-wrapper {
     width:250px;
     height:170px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
   }
 }
 </style>
@@ -786,7 +1003,8 @@ footer span {color:#c56c90}
 
 <body>
 
-<!-- OPENING SCREEN -->
+<!-- OPENING ENVELOPE -->
+
 <div id="envelopeIntro">
 
   <div class="intro-decoration one">✿</div>
@@ -798,10 +1016,10 @@ footer span {color:#c56c90}
 
   <p class="intro-label">YOU'VE GOT A LITTLE SOMETHING...</p>
 
-  <div class="envelope-wrapper" id="envelopeWrapper"
-       onclick="openEnvelope()">
+  <div class="envelope-wrapper" id="envelopeWrapper" onclick="openEnvelope()" role="button" tabindex="0" aria-label="Open the letter">
 
     <div class="envelope">
+
       <div class="envelope-back"></div>
 
       <div class="envelope-letter">
@@ -811,10 +1029,9 @@ footer span {color:#c56c90}
 
       <div class="envelope-front"></div>
       <div class="envelope-flap"></div>
-
       <div class="envelope-seal">♡</div>
-    </div>
 
+    </div>
   </div>
 
   <h2 class="intro-title">A letter for you.</h2>
@@ -823,20 +1040,23 @@ footer span {color:#c56c90}
     Someone made something special for you.
   </p>
 
-  <button class="open-envelope-button"
-          onclick="openEnvelope()">
+  <button class="open-envelope-button" onclick="openEnvelope()">
     OPEN YOUR LETTER ♡
   </button>
 
-  <p class="intro-footer">MADE WITH LOVE & LITTLE MEMORIES</p>
+  <p class="intro-footer">
+    MADE WITH LOVE & LITTLE MEMORIES
+  </p>
 
 </div>
 
 <!-- MAIN WEBSITE -->
+
 <main id="scrapbook" style="display:none;">
 
 <nav>
-  <a class="logo" href="#">our little universe ♡</a>
+  <a class="logo" href="#top">our little universe ♡</a>
+
   <div class="navlinks">
     <a href="#photos">PHOTOS</a>
     <a href="#archive">MEMORIES</a>
@@ -846,37 +1066,60 @@ footer span {color:#c56c90}
   </div>
 </nav>
 
+<!-- HERO -->
+
 <header class="hero" id="top">
+
   <div class="floating f1">✿</div>
   <div class="floating f2">♡</div>
   <div class="floating f3">🧸</div>
   <div class="floating f4">✧</div>
 
-  <div class="eyebrow">A LITTLE SCRAPBOOK OF US · 2026</div>
-  <h1>Life is better<br>with <span>you.</span></h1>
+  <div class="eyebrow">
+    A LITTLE SCRAPBOOK OF US · 2026
+  </div>
+
+  <h1>
+    Life is better<br>
+    with <span>you.</span>
+  </h1>
+
   <p>
     A tiny corner of the internet dedicated to our friendship,
     our silly moments, our memories and everything in between.
   </p>
-  <a class="hero-button" href="#photos">OPEN OUR SCRAPBOOK ↓</a>
+
+  <a class="hero-button" href="#photos">
+    OPEN OUR SCRAPBOOK ↓
+  </a>
+
 </header>
+
+<!-- INTRO -->
 
 <section class="intro">
   <div class="intro-inner">
+
     <div style="font-size:35px">୨୧</div>
+
     <h2>Dear favourite human,</h2>
+
     <p>
-      If our friendship were a scrapbook, it would be filled with
-      blurry pictures, random conversations, inside jokes,
+      If our friendship were a scrapbook, it would be filled
+      with blurry pictures, random conversations, inside jokes,
       unforgettable memories and a million little reasons to smile.
       Here's a little collection of our universe.
     </p>
+
     <div style="font-size:25px">♡ ✿ ♡</div>
+
   </div>
 </section>
 
-<!-- PHOTO DUMP -->
+<!-- PHOTOS -->
+
 <section class="section photo-section" id="photos">
+
   <div class="section-heading">
     <small>01 — THE PHOTO DUMP</small>
     <h2>Little moments, forever.</h2>
@@ -884,6 +1127,7 @@ footer span {color:#c56c90}
   </div>
 
   <div class="photo-grid">
+
     <div class="polaroid">
       <span class="sticker">🌷</span>
       <div class="photo">
@@ -897,7 +1141,7 @@ footer span {color:#c56c90}
       <span class="sticker">⭐</span>
       <div class="photo">
         <div class="photo-placeholder">📸<span>A RANDOM DAY</span></div>
-        <img src="images/photo2.jpg" alt="Friendship memory 2" onerror="this.style.display='none'">
+        <img src="photo2.jpg" alt="Friendship memory 2" onerror="this.style.display='none'">
       </div>
       <div class="caption">just us being us</div>
     </div>
@@ -906,7 +1150,7 @@ footer span {color:#c56c90}
       <span class="sticker">🎀</span>
       <div class="photo">
         <div class="photo-placeholder">🧸<span>FAVOURITE MOMENT</span></div>
-        <img src="images/photo3.jpg" alt="Friendship memory 3" onerror="this.style.display='none'">
+        <img src="photo3.jpg" alt="Friendship memory 3" onerror="this.style.display='none'">
       </div>
       <div class="caption">one for the books</div>
     </div>
@@ -915,7 +1159,7 @@ footer span {color:#c56c90}
       <span class="sticker">🦋</span>
       <div class="photo">
         <div class="photo-placeholder">☁️<span>HAPPY DAYS</span></div>
-        <img src="images/photo4.jpg" alt="Friendship memory 4" onerror="this.style.display='none'">
+        <img src="photo4.jpg" alt="Friendship memory 4" onerror="this.style.display='none'">
       </div>
       <div class="caption">sunshine memories</div>
     </div>
@@ -924,7 +1168,7 @@ footer span {color:#c56c90}
       <span class="sticker">💌</span>
       <div class="photo">
         <div class="photo-placeholder">🌸<span>ANOTHER MEMORY</span></div>
-        <img src="images/photo5.jpg" alt="Friendship memory 5" onerror="this.style.display='none'">
+        <img src="photo5.jpg" alt="Friendship memory 5" onerror="this.style.display='none'">
       </div>
       <div class="caption">wish we could rewind</div>
     </div>
@@ -933,15 +1177,18 @@ footer span {color:#c56c90}
       <span class="sticker">🍓</span>
       <div class="photo">
         <div class="photo-placeholder">💗<span>TO BE CONTINUED</span></div>
-        <img src="images/photo6.jpg" alt="Friendship memory 6" onerror="this.style.display='none'">
+        <img src="photo6.jpg" alt="Friendship memory 6" onerror="this.style.display='none'">
       </div>
       <div class="caption">more memories to come</div>
     </div>
+
   </div>
 </section>
 
 <!-- FRIENDSHIP ARCHIVE -->
+
 <section class="section archive" id="archive">
+
   <div class="section-heading">
     <small>02 — THE FRIENDSHIP ARCHIVE</small>
     <h2>Things we'll never forget.</h2>
@@ -949,6 +1196,7 @@ footer span {color:#c56c90}
   </div>
 
   <div class="archive-grid">
+
     <article class="memory-card">
       <div class="number">MEMORY NO. 001 ✧</div>
       <h3>The inside jokes</h3>
@@ -969,38 +1217,58 @@ footer span {color:#c56c90}
       <p>Every ordinary day somehow becomes a memory worth keeping.</p>
       <div style="font-size:25px">🦋 ☁️</div>
     </article>
+
   </div>
 </section>
 
-<!-- ORIGINAL LETTER -->
+<!-- LETTER -->
+
 <section class="section letter-section" id="letter">
+
   <div class="section-heading">
     <small>03 — SOMETHING FROM THE HEART</small>
     <h2>A letter for you.</h2>
   </div>
 
   <div class="letter">
+
     <div style="font-size:35px">💌</div>
+
     <h2>To my favourite person,</h2>
+
     <p>
       Some people make life a little brighter just by being in it.
       Thank you for all the laughs, the memories, the random moments
       and for being part of my story.
     </p>
-    <button onclick="openLetter()">OPEN YOUR LITTLE SURPRISE ♡</button>
+
+    <button onclick="openLetter()">
+      OPEN YOUR LITTLE SURPRISE ♡
+    </button>
 
     <div class="hidden-message" id="secret">
-      <h3 style="font-family:'Playfair Display',serif">One more thing...</h3>
+
+      <h3 style="font-family:'Playfair Display',serif">
+        One more thing...
+      </h3>
+
       I hope we keep making memories, laughing at silly things
       and cheering each other on. No matter how much time passes,
       I'll always be grateful for this friendship. ♡
-      <div style="font-size:25px;margin-top:12px">୨୧ 🌷 ୨୧</div>
+
+      <div style="font-size:25px;margin-top:12px">
+        ୨୧ 🌷 ୨୧
+      </div>
+
     </div>
+
   </div>
 </section>
 
 <!-- SONGS -->
+
 <section class="section song-section" id="songs">
+
   <div class="section-heading">
     <small>04 — OUR LITTLE SOUNDTRACK</small>
     <h2>Songs that remind me of us.</h2>
@@ -1008,23 +1276,38 @@ footer span {color:#c56c90}
   </div>
 
   <div class="song-list">
+
     <div class="song">
       <div class="song-icon">🎧</div>
-      <div><strong>Song number one</strong><small>Our favourite song ♡</small></div>
+      <div>
+        <strong>Song number one</strong>
+        <small>Our favourite song ♡</small>
+      </div>
     </div>
+
     <div class="song">
       <div class="song-icon">🎀</div>
-      <div><strong>Song number two</strong><small>The happy memories song</small></div>
+      <div>
+        <strong>Song number two</strong>
+        <small>The happy memories song</small>
+      </div>
     </div>
+
     <div class="song">
       <div class="song-icon">☁️</div>
-      <div><strong>Song number three</strong><small>A little bit of nostalgia</small></div>
+      <div>
+        <strong>Song number three</strong>
+        <small>A little bit of nostalgia</small>
+      </div>
     </div>
+
   </div>
 </section>
 
 <!-- SECRET LETTERS -->
+
 <section class="section secret-section" id="secretletters">
+
   <div class="section-heading">
     <small>05 — LITTLE SECRETS</small>
     <h2>Letters just for you.</h2>
@@ -1032,13 +1315,15 @@ footer span {color:#c56c90}
   </div>
 
   <div class="envelope-grid">
+
     <article class="envelope-card">
       <div class="envelope-icon">💌</div>
       <h3>A little reminder</h3>
       <p>Something you should never forget.</p>
       <button onclick="toggleNote('envelope1')">OPEN LETTER ♡</button>
       <div class="envelope-message" id="envelope1">
-        You are appreciated more than you know. Never forget how special your presence is. ♡
+        You are appreciated more than you know.
+        Never forget how special your presence is. ♡
       </div>
     </article>
 
@@ -1048,7 +1333,8 @@ footer span {color:#c56c90}
       <p>A tiny reason to smile today.</p>
       <button onclick="toggleNote('envelope2')">OPEN LETTER ♡</button>
       <div class="envelope-message" id="envelope2">
-        Somewhere out there, someone is very glad that your paths crossed. And that's a lovely thing. 🌷
+        Somewhere out there, someone is very glad
+        that your paths crossed. And that's a lovely thing. 🌷
       </div>
     </article>
 
@@ -1058,14 +1344,18 @@ footer span {color:#c56c90}
       <p>A message for memories yet to come.</p>
       <button onclick="toggleNote('envelope3')">OPEN LETTER ♡</button>
       <div class="envelope-message" id="envelope3">
-        Here's to more random conversations, silly jokes, little adventures and unforgettable moments. ♡
+        Here's to more random conversations, silly jokes,
+        little adventures and unforgettable moments. ♡
       </div>
     </article>
+
   </div>
 </section>
 
-<!-- FRIENDSHIP TIMELINE -->
+<!-- TIMELINE -->
+
 <section class="section timeline-section" id="timeline">
+
   <div class="section-heading">
     <small>06 — OUR STORY</small>
     <h2>A timeline of us.</h2>
@@ -1073,6 +1363,7 @@ footer span {color:#c56c90}
   </div>
 
   <div class="timeline">
+
     <article class="timeline-item">
       <div class="timeline-date">CHAPTER 01 · THE BEGINNING</div>
       <h3>When it all started ✿</h3>
@@ -1096,11 +1387,14 @@ footer span {color:#c56c90}
       <h3>Our next adventure</h3>
       <p>The best part is that our story isn't finished yet.</p>
     </article>
+
   </div>
 </section>
 
-<!-- MYSTERY SURPRISE -->
+<!-- SURPRISE -->
+
 <section class="section mystery-section" id="surprise">
+
   <div class="section-heading">
     <small>07 — A LITTLE SOMETHING</small>
     <h2>What's your surprise?</h2>
@@ -1108,18 +1402,25 @@ footer span {color:#c56c90}
   </div>
 
   <div class="mystery-box">
+
     <div class="gift">🎁</div>
+
     <h3>A mystery gift for you!</h3>
     <p>Ready to discover what's inside?</p>
+
     <button class="surprise-button" onclick="randomSurprise()">
       UNWRAP YOUR SURPRISE ✨
     </button>
+
     <div class="surprise-result" id="surpriseResult"></div>
+
   </div>
 </section>
 
-<!-- FRIENDSHIP MAGAZINE -->
+<!-- MAGAZINE -->
+
 <section class="section magazine-section" id="magazine">
+
   <div class="section-heading">
     <small>08 — SPECIAL EDITION</small>
     <h2>The friendship magazine.</h2>
@@ -1127,41 +1428,54 @@ footer span {color:#c56c90}
   </div>
 
   <div class="magazine-cover">
-    <div class="magazine-top">THE FRIENDSHIP TIMES · 2026 EDITION</div>
+
+    <div class="magazine-top">
+      THE FRIENDSHIP TIMES · 2026 EDITION
+    </div>
+
     <h2>THE<br>BESTIES<br>ISSUE ♡</h2>
+
     <p>Featuring the most iconic friendship in this little universe.</p>
 
     <div class="award-grid">
+
       <div class="award">
         <span>🏆</span>
         <h3>Best Laughs</h3>
         <p>For all the moments that made us laugh.</p>
       </div>
+
       <div class="award">
         <span>💬</span>
         <h3>Best Conversations</h3>
         <p>For conversations that never get boring.</p>
       </div>
+
       <div class="award">
         <span>🌷</span>
         <h3>Best Memories</h3>
         <p>For the little moments worth remembering.</p>
       </div>
+
       <div class="award">
         <span>💗</span>
         <h3>Friendship Award</h3>
         <p>For being part of this little universe.</p>
       </div>
+
     </div>
 
     <p style="font-family:'DM Mono',monospace;font-size:10px;margin-top:30px">
       LIMITED EDITION · ONLY ONE COPY ♡
     </p>
+
   </div>
 </section>
 
-<!-- OPEN WHEN LETTERS -->
+<!-- OPEN WHEN -->
+
 <section class="section open-section" id="openwhen">
+
   <div class="section-heading">
     <small>09 — READ WHENEVER YOU NEED IT</small>
     <h2>Open when...</h2>
@@ -1169,13 +1483,15 @@ footer span {color:#c56c90}
   </div>
 
   <div class="open-grid">
+
     <article class="open-card">
       <div style="font-size:40px">☁️</div>
       <h3>You're having a bad day</h3>
       <p>A little reminder for difficult moments.</p>
       <button onclick="toggleNote('open1')">OPEN NOTE</button>
       <div class="open-note" id="open1">
-        Take things one step at a time. You deserve patience, kindness and time to rest. Tomorrow is another page. ♡
+        Take things one step at a time. You deserve patience,
+        kindness and time to rest. Tomorrow is another page. ♡
       </div>
     </article>
 
@@ -1185,7 +1501,8 @@ footer span {color:#c56c90}
       <p>A tiny dose of happiness.</p>
       <button onclick="toggleNote('open2')">OPEN NOTE</button>
       <div class="open-note" id="open2">
-        Remember all our random moments? Honestly, some of them deserve their own comedy show. 😭
+        Remember all our random moments?
+        Honestly, some of them deserve their own comedy show. 😭
       </div>
     </article>
 
@@ -1195,14 +1512,18 @@ footer span {color:#c56c90}
       <p>Something important to remember.</p>
       <button onclick="toggleNote('open3')">OPEN NOTE</button>
       <div class="open-note" id="open3">
-        You matter. You are appreciated. And you deserve all the good things life has to offer. ♡
+        You matter. You are appreciated.
+        And you deserve all the good things life has to offer. ♡
       </div>
     </article>
+
   </div>
 </section>
 
 <!-- FINAL PAGE -->
+
 <section class="final-page" id="ending">
+
   <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px">
     10 — END OF THIS CHAPTER
   </div>
@@ -1215,9 +1536,14 @@ footer span {color:#c56c90}
     Here's to all the little adventures still waiting for us.
   </p>
 
-  <div style="font-size:45px;margin-top:35px">♡ ✿ 🧸 ✧</div>
+  <div style="font-size:45px;margin-top:35px">
+    ♡ ✿ 🧸 ✧
+  </div>
 
-  <a class="hero-button" href="#top">BACK TO THE BEGINNING ↑</a>
+  <a class="hero-button" href="#top">
+    BACK TO THE BEGINNING ↑
+  </a>
+
 </section>
 
 <footer>
@@ -1226,12 +1552,14 @@ footer span {color:#c56c90}
 
 </main>
 
+<!-- JAVASCRIPT -->
+
 <script>
 
-/* OPEN THE MAIN WEBSITE */
 let envelopeOpened = false;
 
 function openEnvelope() {
+
   if (envelopeOpened) return;
 
   envelopeOpened = true;
@@ -1253,53 +1581,83 @@ function openEnvelope() {
     document.body.style.overflowX = 'hidden';
     document.body.style.overflowY = 'auto';
 
-    window.scrollTo(0, 0);
+    window.scrollTo(0,0);
 
     intro.classList.add('hide');
 
     setTimeout(function() {
       intro.style.display = 'none';
-    }, 950);
+    },950);
 
-  }, 1400);
+  },1400);
 }
+
+/* KEYBOARD SUPPORT */
+
+document.getElementById('envelopeWrapper').addEventListener('keydown',function(event) {
+
+  if(event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    openEnvelope();
+  }
+
+});
 
 /* ORIGINAL LETTER */
+
 function openLetter() {
+
   const message = document.getElementById('secret');
+
   message.classList.toggle('show');
+
 }
 
-/* SECRET LETTERS */
+/* SECRET LETTERS AND OPEN-WHEN NOTES */
+
 function toggleNote(id) {
+
   const note = document.getElementById(id);
 
-  if (note) {
+  if(note) {
     note.classList.toggle('show');
   }
+
 }
 
 /* RANDOM SURPRISE */
+
 function randomSurprise() {
+
   const surprises = [
+
     "You are one of the best things in this little universe. ♡",
+
     "Reminder: you deserve all the happiness in the world! 🌷",
+
     "Another day, another reason to be grateful for our friendship. 🎀",
+
     "If memories were stars, our scrapbook would light up the whole sky. ✨",
+
     "Thank you for being part of my favourite memories. 💗",
+
     "Plot twist: there are still so many adventures waiting for us! 🧸",
+
     "Sending you a little imaginary bouquet of flowers. 💐"
+
   ];
 
   const result = document.getElementById('surpriseResult');
+
   const randomIndex = Math.floor(Math.random() * surprises.length);
 
   result.textContent = surprises[randomIndex];
+
   result.classList.add('show');
+
 }
 
 </script>
 
 </body>
 </html>
-
