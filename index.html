@@ -776,6 +776,93 @@ footer {
 }
 footer span {color:#c56c90}
 
+
+/* FINAL HANDWRITTEN LETTER */
+.final-page {
+  background:
+    radial-gradient(circle at 15% 20%,#ffe0eb,transparent 35%),
+    radial-gradient(circle at 85% 80%,#ded3ff,transparent 35%),
+    #fffaf2;
+  padding:110px 7%;
+  text-align:center;
+  overflow:hidden;
+}
+
+.ending-letter {
+  max-width:700px;
+  margin:45px auto 0;
+  padding:55px 45px;
+  background:#fffdf7;
+  border:1px solid #e6d5c3;
+  box-shadow:8px 10px 0 #e8c6d2;
+  transform:rotate(-1deg);
+  position:relative;
+}
+
+.ending-letter::before {
+  content:"";
+  position:absolute;
+  inset:12px;
+  border:1px dashed #e7bdcf;
+  pointer-events:none;
+}
+
+.ending-letter .letter-decoration {
+  font-size:35px;
+  margin-bottom:15px;
+}
+
+.ending-letter h2 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(38px,7vw,65px);
+  font-weight:500;
+  line-height:1.15;
+  margin:15px 0;
+}
+
+.ending-letter h2 span {
+  color:#e68eae;
+  font-style:italic;
+}
+
+.ending-letter p {
+  max-width:480px;
+  margin:18px auto;
+  font-size:14px;
+  line-height:2.1;
+}
+
+.letter-signature {
+  margin-top:35px;
+  font-family:'Playfair Display',serif;
+  font-size:24px;
+  font-style:italic;
+}
+
+.letter-stamp {
+  display:inline-block;
+  margin-top:25px;
+  padding:12px 17px;
+  border:2px dashed #d99bb5;
+  border-radius:50%;
+  color:#c47d9b;
+  transform:rotate(-12deg);
+  font-size:20px;
+}
+
+.ending-credit {
+  margin-top:40px;
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  letter-spacing:3px;
+}
+
+@media(max-width:450px) {
+  .ending-letter {
+    padding:45px 22px;
+  }
+}
+
 /* MOBILE */
 @media(max-width:750px) {
   nav {align-items:flex-start;flex-direction:column}
