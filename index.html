@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -39,6 +40,236 @@ body::before {
 }
 a {color:inherit;text-decoration:none}
 button {font:inherit;cursor:pointer}
+
+/* =========================
+   NEW ENVELOPE INTRO SCREEN
+========================= */
+
+#letterIntro {
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  padding:25px;
+  background:
+    radial-gradient(circle at 15% 15%,#ffe0eb,transparent 35%),
+    radial-gradient(circle at 85% 20%,#ded3ff,transparent 35%),
+    radial-gradient(circle at 50% 90%,#fff0b8,transparent 40%),
+    #fffaf2;
+  overflow:hidden;
+  transition:opacity .8s ease,visibility .8s ease;
+}
+
+#letterIntro.finished {
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+
+.intro-decoration {
+  position:absolute;
+  font-size:35px;
+  animation:float 4s ease-in-out infinite;
+  pointer-events:none;
+}
+.d1 {top:12%;left:12%}
+.d2 {top:20%;right:12%;animation-delay:1s}
+.d3 {bottom:15%;left:15%;animation-delay:2s}
+.d4 {bottom:18%;right:13%;animation-delay:.5s}
+
+.intro-label {
+  font-family:'DM Mono',monospace;
+  font-size:11px;
+  letter-spacing:3px;
+  margin-bottom:30px;
+  color:#a87992;
+}
+
+.envelope-scene {
+  position:relative;
+  width:min(340px,85vw);
+  height:260px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  perspective:1000px;
+}
+
+.big-envelope {
+  position:absolute;
+  bottom:10px;
+  width:100%;
+  height:190px;
+  background:#f7b9d0;
+  border:2px solid #b97896;
+  border-radius:8px;
+  box-shadow:0 15px 30px #a77c902b;
+  overflow:visible;
+}
+
+.envelope-back {
+  position:absolute;
+  inset:0;
+  background:#f8c8d9;
+  border-radius:6px;
+}
+
+.envelope-front {
+  position:absolute;
+  inset:0;
+  z-index:4;
+  background:#ffd5e3;
+  clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);
+  border-radius:6px;
+}
+
+.envelope-side {
+  position:absolute;
+  inset:0;
+  z-index:3;
+  background:#f3b6ce;
+  clip-path:polygon(0 0,50% 55%,0 100%);
+  border-radius:6px;
+}
+
+.envelope-side.right {
+  background:#f8c4d7;
+  clip-path:polygon(100% 0,50% 55%,100% 100%);
+}
+
+.envelope-flap {
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:6;
+  background:#edabc5;
+  clip-path:polygon(0 0,100% 0,50% 65%);
+  transform-origin:top center;
+  transition:transform .8s ease;
+}
+
+.wax-seal {
+  position:absolute;
+  z-index:7;
+  top:72px;
+  left:50%;
+  transform:translateX(-50%);
+  width:54px;
+  height:54px;
+  border-radius:50%;
+  background:#e98eaf;
+  border:2px solid #c87598;
+  display:grid;
+  place-items:center;
+  font-size:25px;
+  box-shadow:0 3px 5px #8c526b33;
+  transition:opacity .3s;
+}
+
+.letter-paper {
+  position:absolute;
+  z-index:2;
+  left:8%;
+  bottom:20px;
+  width:84%;
+  height:170px;
+  padding:20px 12px;
+  background:#fffdf7;
+  border:1px solid #e6d5c3;
+  text-align:center;
+  transition:transform 1s ease .2s;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+.letter-paper h2 {
+  font-family:'Playfair Display',serif;
+  font-size:24px;
+  font-weight:500;
+  margin:5px 0;
+}
+.letter-paper p {
+  font-size:10px;
+  line-height:1.7;
+  margin:5px 0;
+}
+
+.envelope-scene.opened .envelope-flap {
+  transform:rotateX(180deg);
+  z-index:1;
+}
+.envelope-scene.opened .wax-seal {
+  opacity:0;
+}
+.envelope-scene.opened .letter-paper {
+  transform:translateY(-125px);
+  z-index:8;
+}
+
+.intro-action {
+  margin-top:30px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  min-height:100px;
+}
+
+.intro-action button {
+  padding:14px 27px;
+  border:2px solid var(--ink);
+  border-radius:30px;
+  background:var(--pink);
+  color:var(--ink);
+  font-weight:700;
+  box-shadow:5px 5px 0 var(--ink);
+  transition:.2s;
+}
+.intro-action button:hover {
+  transform:translate(3px,3px);
+  box-shadow:2px 2px 0 var(--ink);
+}
+
+#enterButton {
+  display:none;
+  background:var(--yellow);
+  animation:popIn .5s ease;
+}
+#enterButton.show {display:inline-block}
+
+.intro-hint {
+  font-size:11px;
+  letter-spacing:1px;
+  color:#98788a;
+}
+
+@keyframes float {
+  0%,100% {translate:0 0}
+  50% {translate:0 -13px}
+}
+@keyframes popIn {
+  from {opacity:0;transform:scale(.8)}
+  to {opacity:1;transform:scale(1)}
+}
+
+/* HIDE SCRAPBOOK UNTIL OPENED */
+#scrapbook {
+  opacity:0;
+  visibility:hidden;
+  transition:opacity 1s ease;
+}
+#scrapbook.visible {
+  opacity:1;
+  visibility:visible;
+}
 
 /* NAVIGATION */
 nav {
@@ -131,10 +362,6 @@ nav {
 .f2 {top:20%;right:12%;animation-delay:1s}
 .f3 {bottom:15%;left:14%;animation-delay:2s}
 .f4 {bottom:18%;right:12%;animation-delay:.5s}
-@keyframes float {
-  0%,100% {translate:0 0}
-  50% {translate:0 -13px}
-}
 
 /* GENERAL SECTIONS */
 .section {padding:95px 7%;position:relative}
@@ -435,10 +662,6 @@ nav {
   line-height:1.7;
 }
 .surprise-result.show {display:block;animation:popIn .35s ease}
-@keyframes popIn {
-  from {opacity:0;transform:scale(.8)}
-  to {opacity:1;transform:scale(1)}
-}
 
 /* MAGAZINE */
 .magazine-section {background:#fff0b8}
@@ -537,6 +760,7 @@ nav {
   font-weight:500;
   margin:20px 0;
 }
+.final-page h2 span {color:#e68eae;font-style:italic}
 .final-page p {
   max-width:480px;
   margin:auto;
@@ -569,14 +793,60 @@ footer span {color:#c56c90}
   .photo {height:250px}
   .letter {padding:35px 20px}
   .magazine-cover {padding:20px 12px}
+  .envelope-scene {height:235px}
+  .big-envelope {height:165px}
+  .letter-paper {height:150px}
+  .envelope-scene.opened .letter-paper {transform:translateY(-110px)}
 }
 </style>
 </head>
 
 <body>
 
+<!-- NEW OPENING SCREEN -->
+<div id="letterIntro">
+  <div class="intro-decoration d1">✿</div>
+  <div class="intro-decoration d2">♡</div>
+  <div class="intro-decoration d3">🧸</div>
+  <div class="intro-decoration d4">✧</div>
+
+  <div class="intro-label">A LITTLE SOMETHING FOR YOU · 2027</div>
+
+  <div class="envelope-scene" id="envelopeScene">
+    <div class="big-envelope">
+      <div class="envelope-back"></div>
+      <div class="envelope-side"></div>
+      <div class="envelope-side right"></div>
+      <div class="envelope-front"></div>
+      <div class="envelope-flap"></div>
+      <div class="wax-seal">♡</div>
+
+      <div class="letter-paper">
+        <div style="font-size:22px">💌</div>
+        <h2>Dear favourite human,</h2>
+        <p>I made a little something for you.<br>Ready to take a look? ♡</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="intro-action">
+    <button id="openEnvelopeButton" onclick="openEnvelope()">
+      OPEN YOUR LETTER ♡
+    </button>
+
+    <button id="enterButton" onclick="enterScrapbook()">
+      ENTER OUR LITTLE UNIVERSE ✨
+    </button>
+
+    <div class="intro-hint" id="introHint">A little surprise is waiting inside...</div>
+  </div>
+</div>
+
+<!-- ALL ORIGINAL WEBSITE CONTENT -->
+<div id="scrapbook">
+
 <nav>
-  <a class="logo" href="#">our little universe ♡</a>
+  <a class="logo" href="#top">our little universe ♡</a>
   <div class="navlinks">
     <a href="#photos">PHOTOS</a>
     <a href="#archive">MEMORIES</a>
@@ -615,7 +885,6 @@ footer span {color:#c56c90}
   </div>
 </section>
 
-<!-- PHOTO DUMP -->
 <section class="section photo-section" id="photos">
   <div class="section-heading">
     <small>01 — THE PHOTO DUMP</small>
@@ -680,7 +949,6 @@ footer span {color:#c56c90}
   </div>
 </section>
 
-<!-- FRIENDSHIP ARCHIVE -->
 <section class="section archive" id="archive">
   <div class="section-heading">
     <small>02 — THE FRIENDSHIP ARCHIVE</small>
@@ -712,7 +980,6 @@ footer span {color:#c56c90}
   </div>
 </section>
 
-<!-- ORIGINAL LETTER -->
 <section class="section letter-section" id="letter">
   <div class="section-heading">
     <small>03 — SOMETHING FROM THE HEART</small>
@@ -739,7 +1006,6 @@ footer span {color:#c56c90}
   </div>
 </section>
 
-<!-- SONGS -->
 <section class="section song-section" id="songs">
   <div class="section-heading">
     <small>04 — OUR LITTLE SOUNDTRACK</small>
@@ -763,7 +1029,6 @@ footer span {color:#c56c90}
   </div>
 </section>
 
-<!-- 05 SECRET LETTERS -->
 <section class="section secret-section" id="secretletters">
   <div class="section-heading">
     <small>05 — LITTLE SECRETS</small>
@@ -804,7 +1069,6 @@ footer span {color:#c56c90}
   </div>
 </section>
 
-<!-- 06 FRIENDSHIP TIMELINE -->
 <section class="section timeline-section" id="timeline">
   <div class="section-heading">
     <small>06 — OUR STORY</small>
@@ -839,7 +1103,6 @@ footer span {color:#c56c90}
   </div>
 </section>
 
-<!-- 07 MYSTERY SURPRISE -->
 <section class="section mystery-section" id="surprise">
   <div class="section-heading">
     <small>07 — A LITTLE SOMETHING</small>
@@ -858,7 +1121,6 @@ footer span {color:#c56c90}
   </div>
 </section>
 
-<!-- 08 FRIENDSHIP MAGAZINE -->
 <section class="section magazine-section" id="magazine">
   <div class="section-heading">
     <small>08 — SPECIAL EDITION</small>
@@ -900,7 +1162,6 @@ footer span {color:#c56c90}
   </div>
 </section>
 
-<!-- 09 OPEN WHEN LETTERS -->
 <section class="section open-section" id="openwhen">
   <div class="section-heading">
     <small>09 — READ WHENEVER YOU NEED IT</small>
@@ -941,7 +1202,6 @@ footer span {color:#c56c90}
   </div>
 </section>
 
-<!-- FINAL PAGE -->
 <section class="final-page">
   <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px">
     10 — END OF THIS CHAPTER
@@ -964,7 +1224,43 @@ footer span {color:#c56c90}
   MADE WITH <span>♡</span> AND A LITTLE BIT OF MAGIC · 2026
 </footer>
 
+</div>
+
 <script>
+/* ENVELOPE OPENING */
+function openEnvelope() {
+  const scene = document.getElementById('envelopeScene');
+  const openButton = document.getElementById('openEnvelopeButton');
+  const enterButton = document.getElementById('enterButton');
+  const hint = document.getElementById('introHint');
+
+  scene.classList.add('opened');
+  openButton.style.display = 'none';
+
+  hint.textContent = 'A little message, just for you ♡';
+
+  setTimeout(() => {
+    enterButton.classList.add('show');
+    hint.textContent = 'Your little universe is waiting...';
+  }, 1000);
+}
+
+/* ENTER THE SCRAPBOOK */
+function enterScrapbook() {
+  const intro = document.getElementById('letterIntro');
+  const scrapbook = document.getElementById('scrapbook');
+
+  scrapbook.classList.add('visible');
+  intro.classList.add('finished');
+
+  document.body.style.overflow = 'auto';
+
+  setTimeout(() => {
+    intro.style.display = 'none';
+  }, 900);
+}
+
+/* ORIGINAL INTERACTIONS */
 function openLetter() {
   const message = document.getElementById('secret');
   message.classList.toggle('show');
@@ -994,6 +1290,9 @@ function randomSurprise() {
   result.textContent = surprises[randomIndex];
   result.classList.add('show');
 }
+
+/* START WITH THE PAGE LOCKED BEHIND THE ENVELOPE */
+document.body.style.overflow = 'hidden';
 </script>
 
 </body>
