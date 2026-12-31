@@ -55,7 +55,6 @@ button {
 }
 
 /* ENVELOPE OPENING SCREEN */
-
 #envelopeIntro {
   position:fixed;
   inset:0;
@@ -262,7 +261,6 @@ button {
 }
 
 /* NAVIGATION */
-
 nav {
   position:sticky;
   top:0;
@@ -295,7 +293,6 @@ nav {
 .navlinks a:hover {color:#dc83a5;}
 
 /* HERO */
-
 .hero {
   min-height:680px;
   padding:85px 7% 100px;
@@ -374,7 +371,6 @@ nav {
 .f4 {bottom:18%;right:12%;animation-delay:.5s;}
 
 /* GENERAL SECTIONS */
-
 .section {
   padding:95px 7%;
   position:relative;
@@ -405,7 +401,6 @@ nav {
 }
 
 /* INTRO */
-
 .intro {
   background:var(--pink2);
   transform:rotate(-1deg);
@@ -434,7 +429,6 @@ nav {
 }
 
 /* PHOTOS */
-
 .photo-section {background:#fffaf2;}
 
 .photo-grid {
@@ -510,7 +504,6 @@ nav {
 }
 
 /* MEMORY ARCHIVE */
-
 .archive {background:var(--purple);}
 
 .archive-grid {
@@ -553,7 +546,6 @@ nav {
 }
 
 /* ORIGINAL LETTER */
-
 .letter-section {
   background:#fff0b8;
   text-align:center;
@@ -602,7 +594,6 @@ nav {
 .hidden-message.show {display:block;}
 
 /* SONGS */
-
 .song-section {background:var(--mint);}
 
 .song-list {
@@ -636,7 +627,6 @@ nav {
 .song small {display:block;margin-top:5px;font-size:11px;}
 
 /* SECRET LETTERS */
-
 .secret-section {
   background:
     radial-gradient(circle at 10% 20%,#ffe1ec,transparent 35%),
@@ -689,7 +679,6 @@ nav {
 .envelope-message.show {display:block;}
 
 /* TIMELINE */
-
 .timeline-section {background:#e5f4e9;}
 
 .timeline {
@@ -744,7 +733,6 @@ nav {
 }
 
 /* SURPRISE */
-
 .mystery-section {
   text-align:center;
   background:#f1eaff;
@@ -800,7 +788,6 @@ nav {
 }
 
 /* MAGAZINE */
-
 .magazine-section {background:#fff0b8;}
 
 .magazine-cover {
@@ -825,6 +812,27 @@ nav {
   font-size:clamp(42px,8vw,75px);
   line-height:1;
   margin:20px 0;
+}
+
+/* ADDED: MAGAZINE PHOTO STYLING */
+.magazine-photos {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin:25px 0;
+}
+
+.magazine-photos img {
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  border:5px solid white;
+  box-shadow:3px 4px 10px rgba(0,0,0,0.15);
+  transform:rotate(-2deg);
+}
+
+.magazine-photos img:nth-child(2) {
+  transform:rotate(2deg);
 }
 
 .award-grid {
@@ -856,7 +864,6 @@ nav {
 }
 
 /* OPEN WHEN */
-
 .open-section {background:#dcecff;}
 
 .open-grid {
@@ -903,7 +910,6 @@ nav {
 .open-note.show {display:block;}
 
 /* FINAL PAGE */
-
 .final-page {
   background:
     radial-gradient(ellipse at 20% 20%,#ffdce8,transparent 40%),
@@ -940,7 +946,6 @@ footer {
 footer span {color:#c56c90;}
 
 /* MOBILE */
-
 @media(max-width:750px) {
   nav {
     align-items:flex-start;
@@ -973,6 +978,12 @@ footer span {color:#c56c90;}
   .section {padding:70px 6%;}
 }
 
+@media(max-width:600px) {
+  .magazine-photos {
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
 @media(max-width:450px) {
   .photo-grid {
     grid-template-columns:1fr;
@@ -980,7 +991,6 @@ footer span {color:#c56c90;}
   }
 
   .photo {height:250px;}
-
   .letter {padding:35px 20px;}
 
   .magazine-cover {padding:20px 12px;}
@@ -1004,9 +1014,7 @@ footer span {color:#c56c90;}
 <body>
 
 <!-- OPENING ENVELOPE -->
-
 <div id="envelopeIntro">
-
   <div class="intro-decoration one">✿</div>
   <div class="intro-decoration two">♡</div>
   <div class="intro-decoration three">🧸</div>
@@ -1017,20 +1025,15 @@ footer span {color:#c56c90;}
   <p class="intro-label">YOU'VE GOT A LITTLE SOMETHING...</p>
 
   <div class="envelope-wrapper" id="envelopeWrapper" onclick="openEnvelope()" role="button" tabindex="0" aria-label="Open the letter">
-
     <div class="envelope">
-
       <div class="envelope-back"></div>
-
       <div class="envelope-letter">
         <span>FOR YOU ♡</span>
         <p>A little surprise<br>is waiting inside...</p>
       </div>
-
       <div class="envelope-front"></div>
       <div class="envelope-flap"></div>
       <div class="envelope-seal">♡</div>
-
     </div>
   </div>
 
@@ -1047,16 +1050,13 @@ footer span {color:#c56c90;}
   <p class="intro-footer">
     MADE WITH LOVE & LITTLE MEMORIES
   </p>
-
 </div>
 
 <!-- MAIN WEBSITE -->
-
 <main id="scrapbook" style="display:none;">
 
 <nav>
   <a class="logo" href="#top">our little universe ♡</a>
-
   <div class="navlinks">
     <a href="#photos">PHOTOS</a>
     <a href="#archive">MEMORIES</a>
@@ -1067,9 +1067,7 @@ footer span {color:#c56c90;}
 </nav>
 
 <!-- HERO -->
-
 <header class="hero" id="top">
-
   <div class="floating f1">✿</div>
   <div class="floating f2">♡</div>
   <div class="floating f3">🧸</div>
@@ -1092,14 +1090,11 @@ footer span {color:#c56c90;}
   <a class="hero-button" href="#photos">
     OPEN OUR SCRAPBOOK ↓
   </a>
-
 </header>
 
 <!-- INTRO -->
-
 <section class="intro">
   <div class="intro-inner">
-
     <div style="font-size:35px">୨୧</div>
 
     <h2>Dear favourite human,</h2>
@@ -1112,14 +1107,11 @@ footer span {color:#c56c90;}
     </p>
 
     <div style="font-size:25px">♡ ✿ ♡</div>
-
   </div>
 </section>
 
 <!-- PHOTOS -->
-
 <section class="section photo-section" id="photos">
-
   <div class="section-heading">
     <small>01 — THE PHOTO DUMP</small>
     <h2>Little moments, forever.</h2>
@@ -1127,7 +1119,6 @@ footer span {color:#c56c90;}
   </div>
 
   <div class="photo-grid">
-
     <div class="polaroid">
       <span class="sticker">🌷</span>
       <div class="photo">
@@ -1181,14 +1172,11 @@ footer span {color:#c56c90;}
       </div>
       <div class="caption">more memories to come</div>
     </div>
-
   </div>
 </section>
 
 <!-- FRIENDSHIP ARCHIVE -->
-
 <section class="section archive" id="archive">
-
   <div class="section-heading">
     <small>02 — THE FRIENDSHIP ARCHIVE</small>
     <h2>Things we'll never forget.</h2>
@@ -1196,7 +1184,6 @@ footer span {color:#c56c90;}
   </div>
 
   <div class="archive-grid">
-
     <article class="memory-card">
       <div class="number">MEMORY NO. 001 ✧</div>
       <h3>The inside jokes</h3>
@@ -1217,21 +1204,17 @@ footer span {color:#c56c90;}
       <p>Every ordinary day somehow becomes a memory worth keeping.</p>
       <div style="font-size:25px">🦋 ☁️</div>
     </article>
-
   </div>
 </section>
 
 <!-- LETTER -->
-
 <section class="section letter-section" id="letter">
-
   <div class="section-heading">
     <small>03 — SOMETHING FROM THE HEART</small>
     <h2>A letter for you.</h2>
   </div>
 
   <div class="letter">
-
     <div style="font-size:35px">💌</div>
 
     <h2>To my favourite person,</h2>
@@ -1247,7 +1230,6 @@ footer span {color:#c56c90;}
     </button>
 
     <div class="hidden-message" id="secret">
-
       <h3 style="font-family:'Playfair Display',serif">
         One more thing...
       </h3>
@@ -1259,16 +1241,12 @@ footer span {color:#c56c90;}
       <div style="font-size:25px;margin-top:12px">
         ୨୧ 🌷 ୨୧
       </div>
-
     </div>
-
   </div>
 </section>
 
 <!-- SONGS -->
-
 <section class="section song-section" id="songs">
-
   <div class="section-heading">
     <small>04 — OUR LITTLE SOUNDTRACK</small>
     <h2>Songs that remind me of us.</h2>
@@ -1276,7 +1254,6 @@ footer span {color:#c56c90;}
   </div>
 
   <div class="song-list">
-
     <div class="song">
       <div class="song-icon">🎧</div>
       <div>
@@ -1300,14 +1277,11 @@ footer span {color:#c56c90;}
         <small>A little bit of nostalgia</small>
       </div>
     </div>
-
   </div>
 </section>
 
 <!-- SECRET LETTERS -->
-
 <section class="section secret-section" id="secretletters">
-
   <div class="section-heading">
     <small>05 — LITTLE SECRETS</small>
     <h2>Letters just for you.</h2>
@@ -1315,7 +1289,6 @@ footer span {color:#c56c90;}
   </div>
 
   <div class="envelope-grid">
-
     <article class="envelope-card">
       <div class="envelope-icon">💌</div>
       <h3>A little reminder</h3>
@@ -1348,14 +1321,11 @@ footer span {color:#c56c90;}
         little adventures and unforgettable moments. ♡
       </div>
     </article>
-
   </div>
 </section>
 
 <!-- TIMELINE -->
-
 <section class="section timeline-section" id="timeline">
-
   <div class="section-heading">
     <small>06 — OUR STORY</small>
     <h2>A timeline of us.</h2>
@@ -1363,7 +1333,6 @@ footer span {color:#c56c90;}
   </div>
 
   <div class="timeline">
-
     <article class="timeline-item">
       <div class="timeline-date">CHAPTER 01 · THE BEGINNING</div>
       <h3>When it all started ✿</h3>
@@ -1387,14 +1356,11 @@ footer span {color:#c56c90;}
       <h3>Our next adventure</h3>
       <p>The best part is that our story isn't finished yet.</p>
     </article>
-
   </div>
 </section>
 
 <!-- SURPRISE -->
-
 <section class="section mystery-section" id="surprise">
-
   <div class="section-heading">
     <small>07 — A LITTLE SOMETHING</small>
     <h2>What's your surprise?</h2>
@@ -1402,7 +1368,6 @@ footer span {color:#c56c90;}
   </div>
 
   <div class="mystery-box">
-
     <div class="gift">🎁</div>
 
     <h3>A mystery gift for you!</h3>
@@ -1413,14 +1378,11 @@ footer span {color:#c56c90;}
     </button>
 
     <div class="surprise-result" id="surpriseResult"></div>
-
   </div>
 </section>
 
 <!-- MAGAZINE -->
-
 <section class="section magazine-section" id="magazine">
-
   <div class="section-heading">
     <small>08 — SPECIAL EDITION</small>
     <h2>The friendship magazine.</h2>
@@ -1428,7 +1390,6 @@ footer span {color:#c56c90;}
   </div>
 
   <div class="magazine-cover">
-
     <div class="magazine-top">
       THE FRIENDSHIP TIMES · 2026 EDITION
     </div>
@@ -1437,8 +1398,14 @@ footer span {color:#c56c90;}
 
     <p>Featuring the most iconic friendship in this little universe.</p>
 
-    <div class="award-grid">
+    <!-- ADDED: MAGAZINE PHOTOS -->
+    <div class="magazine-photos">
+      <img src="magazine1.jpg" alt="Magazine memory 1" onerror="this.style.display='none'">
+      <img src="magazine2.jpg" alt="Magazine memory 2" onerror="this.style.display='none'">
+      <img src="magazine3.jpg" alt="Magazine memory 3" onerror="this.style.display='none'">
+    </div>
 
+    <div class="award-grid">
       <div class="award">
         <span>🏆</span>
         <h3>Best Laughs</h3>
@@ -1462,20 +1429,16 @@ footer span {color:#c56c90;}
         <h3>Friendship Award</h3>
         <p>For being part of this little universe.</p>
       </div>
-
     </div>
 
     <p style="font-family:'DM Mono',monospace;font-size:10px;margin-top:30px">
       LIMITED EDITION · ONLY ONE COPY ♡
     </p>
-
   </div>
 </section>
 
 <!-- OPEN WHEN -->
-
 <section class="section open-section" id="openwhen">
-
   <div class="section-heading">
     <small>09 — READ WHENEVER YOU NEED IT</small>
     <h2>Open when...</h2>
@@ -1483,7 +1446,6 @@ footer span {color:#c56c90;}
   </div>
 
   <div class="open-grid">
-
     <article class="open-card">
       <div style="font-size:40px">☁️</div>
       <h3>You're having a bad day</h3>
@@ -1516,14 +1478,11 @@ footer span {color:#c56c90;}
         And you deserve all the good things life has to offer. ♡
       </div>
     </article>
-
   </div>
 </section>
 
 <!-- FINAL PAGE -->
-
 <section class="final-page" id="ending">
-
   <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px">
     10 — END OF THIS CHAPTER
   </div>
@@ -1543,7 +1502,6 @@ footer span {color:#c56c90;}
   <a class="hero-button" href="#top">
     BACK TO THE BEGINNING ↑
   </a>
-
 </section>
 
 <footer>
@@ -1553,7 +1511,6 @@ footer span {color:#c56c90;}
 </main>
 
 <!-- JAVASCRIPT -->
-
 <script>
 
 let envelopeOpened = false;
@@ -1593,7 +1550,6 @@ function openEnvelope() {
 }
 
 /* KEYBOARD SUPPORT */
-
 document.getElementById('envelopeWrapper').addEventListener('keydown',function(event) {
 
   if(event.key === 'Enter' || event.key === ' ') {
@@ -1604,7 +1560,6 @@ document.getElementById('envelopeWrapper').addEventListener('keydown',function(e
 });
 
 /* ORIGINAL LETTER */
-
 function openLetter() {
 
   const message = document.getElementById('secret');
@@ -1614,7 +1569,6 @@ function openLetter() {
 }
 
 /* SECRET LETTERS AND OPEN-WHEN NOTES */
-
 function toggleNote(id) {
 
   const note = document.getElementById(id);
@@ -1626,7 +1580,6 @@ function toggleNote(id) {
 }
 
 /* RANDOM SURPRISE */
-
 function randomSurprise() {
 
   const surprises = [
